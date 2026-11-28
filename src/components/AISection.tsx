@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { m, useScroll, useTransform } from 'framer-motion'
 import { Bot, Headphones, ScanText, AudioWaveform, Gauge, Plug } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useSite } from '../i18n'
@@ -81,13 +81,13 @@ export default function AISection() {
   return (
     <section ref={wrap} id="ia" data-field="helix" className="relative" style={{ height: `calc(100vh + ${dist}px)` }}>
       <div className="sticky top-0 h-screen overflow-hidden flex flex-col justify-center pt-16">
-        <motion.div ref={track} style={{ x }} className="flex items-center gap-6 pl-[max(40px,calc((100vw-1280px)/2+40px))]">
+        <m.div ref={track} style={{ x }} className="flex items-center gap-6 pl-[max(40px,calc((100vw-1280px)/2+40px))]">
           {intro}
           {CAPS.map((cap, i) => <Panel key={cap.title} cap={cap} i={i} n={CAPS.length} />)}
-        </motion.div>
+        </m.div>
         <div className="page mt-8" aria-hidden>
           <div className="h-px bg-line relative overflow-hidden rounded">
-            <motion.div style={{ scaleX: bar }} className="absolute inset-0 bg-signal origin-left" />
+            <m.div style={{ scaleX: bar }} className="absolute inset-0 bg-signal origin-left" />
           </div>
         </div>
       </div>

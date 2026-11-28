@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { motion, useMotionValueEvent, useScroll, useTransform, AnimatePresence } from 'framer-motion'
+import { m, useMotionValueEvent, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import { MessageCircle, Filter, Database, Cpu, UserCheck, Rocket } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useSite } from '../i18n'
@@ -72,7 +72,7 @@ export default function Pipeline() {
           <div className="mt-8 lg:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
             <ol className="lg:col-span-5 relative flex justify-between lg:block">
               <div className="hidden lg:block absolute left-[23px] top-6 bottom-6 w-px bg-line" aria-hidden>
-                <motion.div style={{ scaleY: fill }} className="absolute inset-0 bg-gradient-to-b from-signal to-spark origin-top" />
+                <m.div style={{ scaleY: fill }} className="absolute inset-0 bg-gradient-to-b from-signal to-spark origin-top" />
               </div>
               {STEPS.map((s, i) => {
                 const Icon = ICONS[i]
@@ -93,7 +93,7 @@ export default function Pipeline() {
 
             <div className="lg:col-span-7 relative min-h-[330px]">
               <AnimatePresence mode="wait">
-                <motion.div
+                <m.div
                   key={active}
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -109,7 +109,7 @@ export default function Pipeline() {
                       <li key={d} className="rounded-xl border border-line bg-night/40 px-4 py-3 text-[14px] text-soft">{d}</li>
                     ))}
                   </ul>
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
           </div>

@@ -25,6 +25,12 @@ function preloadFor(locale) {
   return [...seen].map((f) => `<link rel="modulepreload" href="/${f}" />`).join('\n    ')
 }
 
+// Pré-carrega as fontes latinas do título e do texto, que pintam o LCP.
+const fonts = (await fs.readdir(path.join(dist, 'assets')))
+  .filter((f) => /^(inter|space-grotesk)-latin-wght-normal-.*\.woff2$/.test(f))
+  .map((f) => `<link rel="preload" as="font" type="font/woff2" href="/assets/${f}" crossorigin />`)
+  .join('\n    ')
+
 const pages = [...allRoutes(), { locale: 'pt', page: 'notfound' }]
 const marks = []
 
@@ -32,7 +38,7 @@ for (const route of pages) {
   const { html, head, lang } = render(route)
   const out = template
     .replace('<html lang="pt-BR">', `<html lang="${lang}">`)
-    .replace('<!--app-head-->', `${head}\n    ${preloadFor(route.locale)}`)
+    .replace('<!--app-head-->', `${head}\n    ${fonts}\n    ${preloadFor(route.locale)}`)
     .replace('<!--app-html-->', html)
   const rel = route.page === 'notfound' ? '404.html' : path.join(pathOf(route).slice(1), 'index.html')
   await fs.mkdir(path.dirname(path.join(dist, rel)), { recursive: true })

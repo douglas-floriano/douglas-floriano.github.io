@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import type { Shot } from '../data/types'
 import { useSite } from '../i18n'
@@ -32,7 +32,7 @@ export default function Lightbox({ shots, index, onChange, title }: Props) {
   return createPortal(
     <AnimatePresence>
       {shot && (
-        <motion.div
+        <m.div
           className="fixed inset-0 z-[80] bg-night/95 backdrop-blur-md flex flex-col"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -49,7 +49,7 @@ export default function Lightbox({ shots, index, onChange, title }: Props) {
             </button>
           </div>
           <div className="relative flex-1 min-h-0 flex items-center justify-center px-4 sm:px-20" onClick={(e) => e.stopPropagation()}>
-            <motion.img
+            <m.img
               key={shot.src}
               src={shot.src}
               alt={shot.caption}
@@ -70,7 +70,7 @@ export default function Lightbox({ shots, index, onChange, title }: Props) {
             )}
           </div>
           <p className="shrink-0 text-center text-soft px-6 py-5 max-w-3xl mx-auto" onClick={(e) => e.stopPropagation()}>{shot.caption}</p>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>,
     document.body,

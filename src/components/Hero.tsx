@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { m, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown, Download, Mail, MessageCircle } from 'lucide-react'
 import { scrollToId } from '../lib/smooth'
 import { useSite } from '../i18n'
@@ -38,7 +38,7 @@ function AgentConsole() {
       </div>
       <ol className="px-5 py-4 flex flex-col gap-2.5 min-h-[318px]">
         {story.slice(0, count).map((l, i) => (
-          <motion.li
+          <m.li
             key={`${l.tag}-${i}`}
             initial={animate ? { opacity: 0, y: 6 } : false}
             animate={{ opacity: 1, y: 0 }}
@@ -47,7 +47,7 @@ function AgentConsole() {
           >
             <span className="font-mono text-[12px] text-muted">{l.tag}</span>
             <span className={`text-[14.5px] leading-snug ${tone(l.tone)}`}>{l.text}</span>
-          </motion.li>
+          </m.li>
         ))}
       </ol>
       <p className="px-5 py-3 border-t border-line/70 text-[12.5px] text-muted">{c.hero.consoleNote}</p>
@@ -65,7 +65,7 @@ export default function Hero() {
 
   return (
     <section ref={ref} id="inicio" data-field="sphere" className="relative min-h-[100svh] flex flex-col justify-center pt-28 pb-16">
-      <motion.div style={{ y, opacity: fade }} className="page relative">
+      <m.div style={{ y, opacity: fade }} className="page relative">
         <p className="inline-flex items-center gap-2.5 rounded-full border border-mint/40 bg-deep/70 px-4 py-1.5 text-[14px] text-text">
           <span className="w-2 h-2 rounded-full bg-mint pulse-soft" aria-hidden />
           {h.availability}
@@ -103,16 +103,16 @@ export default function Hero() {
             <AgentConsole />
           </div>
         </div>
-      </motion.div>
+      </m.div>
 
-      <motion.div
+      <m.div
         style={{ opacity: fade }}
         aria-hidden
         className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-[13px] text-muted"
       >
         {h.scrollHint}
         <span className="w-px h-10 bg-gradient-to-b from-signal to-transparent" />
-      </motion.div>
+      </m.div>
     </section>
   )
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion'
+import { m, useScroll, useSpring, AnimatePresence } from 'framer-motion'
 import { ChevronDown, Menu, Sparkles, X } from 'lucide-react'
 import { scrollToId } from '../lib/smooth'
 import Mark from './Mark'
@@ -141,7 +141,7 @@ export default function Nav() {
 
         <AnimatePresence>
           {mega && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
@@ -158,11 +158,11 @@ export default function Nav() {
                   <a href="#projetos" onClick={go('projetos')} className="text-signal hover:text-spark transition-colors">{c.nav.seeSection}</a>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
-        <motion.div aria-hidden className="h-px bg-gradient-to-r from-signal via-signal to-spark origin-left" style={{ scaleX: progress }} />
+        <m.div aria-hidden className="h-px bg-gradient-to-r from-signal via-signal to-spark origin-left" style={{ scaleX: progress }} />
       </div>
 
       {open && (

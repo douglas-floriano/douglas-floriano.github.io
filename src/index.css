@@ -11,8 +11,8 @@
   --signal: #2E8BFF;
   --spark: #7DB6FF;
   color-scheme: dark;
-  --font-display: 'Space Grotesk', ui-sans-serif, sans-serif;
-  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, sans-serif;
+  --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --mega-track: -0.045em;
   --sec-track: -0.035em;
 }
@@ -113,3 +113,6 @@ img { max-width: 100%; display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
+
+/* Statement: opacidade de cada palavra a partir do progresso --p da seção (ver Statement.tsx). Sem JS, --p não existe e tudo fica visível. */
+.statement span { opacity: clamp(var(--min), calc(var(--min) + (var(--p, 1) - var(--a)) * var(--k) * (1 - var(--min))), 1); transition: opacity .12s linear; }

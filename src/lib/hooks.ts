@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { startTransition, useEffect, useLayoutEffect, useState } from 'react'
 
 // No servidor não há layout; no cliente roda antes da pintura.
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -6,7 +6,7 @@ const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayout
 // false no HTML gerado e na hidratação; true logo depois. Evita divergência entre servidor e cliente.
 export function useMounted() {
   const [mounted, setMounted] = useState(false)
-  useIsoLayoutEffect(() => setMounted(true), [])
+  useIsoLayoutEffect(() => startTransition(() => setMounted(true)), [])
   return mounted
 }
 
@@ -14,7 +14,8 @@ export function useMounted() {
 export function useIsWide(min = 1024) {
   const [wide, setWide] = useState(false)
   useIsoLayoutEffect(() => {
-    const update = () => setWide(window.innerWidth >= min)
+    // Transição: o React monta a versão larga em pedaços, sem travar a página logo depois de hidratar.
+    const update = () => startTransition(() => setWide(window.innerWidth >= min))
     update()
     window.addEventListener('resize', update)
     return () => window.removeEventListener('resize', update)

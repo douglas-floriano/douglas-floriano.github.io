@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { m, useScroll, useTransform } from 'framer-motion'
 import { useSite } from '../i18n'
 
 
@@ -20,10 +20,10 @@ export default function Journey() {
 
         <ol ref={ref} className="relative mt-12 ml-2 sm:ml-0">
           <div className="absolute left-[7px] sm:left-[199px] top-2 bottom-2 w-px bg-line" aria-hidden>
-            <motion.div style={{ height: h }} className="w-px bg-gradient-to-b from-spark to-signal" />
+            <m.div style={{ height: h }} className="w-px bg-gradient-to-b from-spark to-signal" />
           </div>
           {ENTRIES.map((e, i) => (
-            <motion.li
+            <m.li
               key={e.when + e.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -38,7 +38,7 @@ export default function Journey() {
                 <p className="mt-1 text-signal text-[15px]">{e.org}</p>
                 <p className="mt-3 text-soft max-w-[62ch]">{e.body}</p>
               </div>
-            </motion.li>
+            </m.li>
           ))}
         </ol>
       </div>

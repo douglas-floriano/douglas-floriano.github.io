@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useMotionValueEvent, useSpring, useTransform, type MotionValue } from 'framer-motion'
+import { AnimatePresence, m, useMotionValueEvent, useSpring, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowUpRight, Sparkles } from 'lucide-react'
 import type { Project } from '../data/types'
 import { scrollToY } from '../lib/smooth'
@@ -49,21 +49,21 @@ function Card({ p, k, a, href, label }: { p: Project; k: number; a: MotionValue<
   const opacity = useTransform(a, (v) => Math.max(0, k < v ? 1 - (v - k) * 1.8 : 1 - (k - v) * 0.5))
   const zIndex = useTransform(a, (v) => 100 - Math.round(Math.abs(k - v) * 10))
   return (
-    <motion.a
+    <m.a
       href={href}
       aria-label={label}
       className="absolute inset-0 m-auto w-full h-fit [transform-style:preserve-3d] cursor-pointer"
       style={{ x, z, rotateY, opacity, zIndex }}
     >
       <Screen p={p} />
-    </motion.a>
+    </m.a>
   )
 }
 
 function Info({ p, still }: { p: Project; still?: boolean }) {
   const { c, route } = useSite()
   return (
-    <motion.div
+    <m.div
       key={p.slug}
       initial={still ? false : { opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
@@ -91,7 +91,7 @@ function Info({ p, still }: { p: Project; still?: boolean }) {
         <a href={casePath(route.locale, p.slug)} className="btn btn-main">{c.showcase.readCase}</a>
         {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="btn btn-line">{c.showcase.open} {p.name} <ArrowUpRight size={16} aria-hidden /></a>}
       </div>
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -174,9 +174,9 @@ export default function Showcase() {
           </div>
 
           <div className="col-span-7 h-full relative [perspective:1800px] [clip-path:inset(-30%_-60%_-30%_0)]">
-            <motion.div className="absolute inset-0 [transform-style:preserve-3d]" style={{ rotateX: tiltX, rotateY: tiltY }}>
+            <m.div className="absolute inset-0 [transform-style:preserve-3d]" style={{ rotateX: tiltX, rotateY: tiltY }}>
               {FEATURED.map((proj, k) => <Card key={proj.slug} p={proj} k={k} a={a} href={casePath(route.locale, proj.slug)} label={c.showcase.openAria(proj.name)} />)}
-            </motion.div>
+            </m.div>
           </div>
         </div>
 

@@ -63,18 +63,27 @@ function buildShape(name: ShapeName, n: number): Vec[] {
   return pts
 }
 
+// k vizinhos mais próximos por seleção direta (sem ordenar a lista toda: N² em vez de N² log N).
 function neighbors(pts: Vec[], k: number): number[][] {
   return pts.map((p, i) => {
-    const d: [number, number][] = []
+    const best: [number, number][] = []
     for (let j = 0; j < pts.length; j++) {
       if (j === i) continue
       const dx = p[0] - pts[j][0], dy = p[1] - pts[j][1], dz = p[2] - pts[j][2]
-      d.push([dx * dx + dy * dy + dz * dz, j])
+      const d = dx * dx + dy * dy + dz * dz
+      if (best.length < k) best.push([d, j])
+      else {
+        let w = 0
+        for (let q = 1; q < k; q++) if (best[q][0] > best[w][0]) w = q
+        if (d < best[w][0]) best[w] = [d, j]
+      }
     }
-    d.sort((a, b) => a[0] - b[0])
-    return d.slice(0, k).filter(([, j]) => j > i).map(([, j]) => j)
+    return best.filter(([, j]) => j > i).map(([, j]) => j)
   })
 }
+
+// Desenho em lotes: em vez de um stroke por linha, um path por faixa de opacidade.
+const BUCKETS = 6
 
 export default function NeuralField() {
   const ref = useRef<HTMLCanvasElement | null>(null)
@@ -177,27 +186,36 @@ export default function NeuralField() {
       ctx.clearRect(0, 0, w, h)
       const A = lay.alpha
 
+      const bucket = (depth: number) => Math.min(BUCKETS - 1, Math.max(0, Math.floor(depth * BUCKETS)))
+
       ctx.lineWidth = 0.6
-      for (let i = 0; i < N; i++) {
-        const nb = tgt.nb[i]
-        for (let k = 0; k < nb.length; k++) {
-          const j = nb[k]
-          const depth = (2 - (proj[i * 3 + 2] + proj[j * 3 + 2])) / 4
-          ctx.strokeStyle = `rgba(46,139,255,${(0.05 + depth * 0.22) * A})`
-          ctx.beginPath()
-          ctx.moveTo(proj[i * 3], proj[i * 3 + 1])
-          ctx.lineTo(proj[j * 3], proj[j * 3 + 1])
-          ctx.stroke()
+      for (let b = 0; b < BUCKETS; b++) {
+        const depthMid = (b + 0.5) / BUCKETS
+        ctx.strokeStyle = `rgba(46,139,255,${(0.05 + depthMid * 0.22) * A})`
+        ctx.beginPath()
+        for (let i = 0; i < N; i++) {
+          const nb = tgt.nb[i]
+          for (let k = 0; k < nb.length; k++) {
+            const j = nb[k]
+            if (bucket((2 - (proj[i * 3 + 2] + proj[j * 3 + 2])) / 4) !== b) continue
+            ctx.moveTo(proj[i * 3], proj[i * 3 + 1])
+            ctx.lineTo(proj[j * 3], proj[j * 3 + 1])
+          }
         }
+        ctx.stroke()
       }
 
-      for (let i = 0; i < N; i++) {
-        const z = proj[i * 3 + 2]
-        const depth = (1 - z) / 2
-        const r = 0.6 + depth * 1.6
-        ctx.fillStyle = `rgba(220,230,245,${(0.25 + depth * 0.6) * A})`
+      for (let b = 0; b < BUCKETS; b++) {
+        const depthMid = (b + 0.5) / BUCKETS
+        const r = 0.6 + depthMid * 1.6
+        ctx.fillStyle = `rgba(220,230,245,${(0.25 + depthMid * 0.6) * A})`
         ctx.beginPath()
-        ctx.arc(proj[i * 3], proj[i * 3 + 1], r, 0, Math.PI * 2)
+        for (let i = 0; i < N; i++) {
+          if (bucket((1 - proj[i * 3 + 2]) / 2) !== b) continue
+          const x = proj[i * 3], y = proj[i * 3 + 1]
+          ctx.moveTo(x + r, y)
+          ctx.arc(x, y, r, 0, Math.PI * 2)
+        }
         ctx.fill()
       }
 
@@ -242,9 +260,14 @@ export default function NeuralField() {
     window.addEventListener('pointermove', onMove, { passive: true })
     document.addEventListener('visibilitychange', onVis)
     pickSection()
-    raf = requestAnimationFrame(frame)
+    // O fundo é decorativo: só começa a animar quando a página já está pronta para uso.
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(() => { raf = requestAnimationFrame(frame) }, { timeout: 2500 })
+      : window.setTimeout(() => { raf = requestAnimationFrame(frame) }, 1200)
 
     return () => {
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle)
+      else window.clearTimeout(idle)
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
       window.removeEventListener('scroll', pickSection)

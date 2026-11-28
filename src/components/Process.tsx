@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { m, useScroll, useTransform } from 'framer-motion'
 import { useSite } from '../i18n'
 import type { Content } from '../content/types'
 
@@ -8,13 +8,12 @@ type Step = Content['how']['steps'][number]
 function StepItem({ s, i, total, proofLabel }: { s: Step; i: number; total: number; proofLabel: string }) {
   const ref = useRef<HTMLLIElement | null>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'start 35%'] })
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.25, 1])
   const x = useTransform(scrollYProgress, [0, 1], [24, 0])
   const width = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
   return (
-    <motion.li ref={ref} style={{ opacity, x }} className="relative py-7">
+    <m.li ref={ref} style={{ x }} className="relative py-7">
       <div className="absolute top-0 inset-x-0 h-px bg-line" aria-hidden>
-        <motion.div style={{ width }} className="h-px bg-signal" />
+        <m.div style={{ width }} className="h-px bg-signal" />
       </div>
       <div className="grid sm:grid-cols-[88px_1fr] gap-3 sm:gap-6">
         <span className="font-display text-[2.6rem] leading-none font-semibold text-signal tnum" aria-hidden>{i + 1}<span className="text-muted text-lg">/{total}</span></span>
@@ -26,7 +25,7 @@ function StepItem({ s, i, total, proofLabel }: { s: Step; i: number; total: numb
           </p>
         </div>
       </div>
-    </motion.li>
+    </m.li>
   )
 }
 
