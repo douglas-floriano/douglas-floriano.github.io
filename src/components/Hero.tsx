@@ -1,47 +1,46 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDown, Download } from 'lucide-react'
+import { ArrowDown, Download, Mail, MessageCircle } from 'lucide-react'
 import { scrollToId } from '../lib/smooth'
-
-type Step = { tag: string; text: string; tone?: 'spark' | 'mint' | 'signal' }
-
-// Um pedido do começo ao fim, no formato que o zap-tarefas registra. Exemplo montado a partir do fluxo real.
-const STORY: Step[] = [
-  { tag: 'WhatsApp', text: 'Cliente escreve: "as baixas de ontem não aparecem no relatório"' },
-  { tag: 'Triagem', text: 'Correção no Lotemobile, cliente identificado, prioridade alta', tone: 'signal' },
-  { tag: 'Contexto', text: 'Logs da AWS e esquema do banco desse cliente carregados' },
-  { tag: 'Agente', text: 'Causa encontrada e corrigida numa branch isolada' },
-  { tag: 'Testes', text: 'Todos os testes passando', tone: 'mint' },
-  { tag: 'Revisão', text: 'Esperando a minha aprovação para subir', tone: 'spark' },
-  { tag: 'Entrega', text: 'No ar e cliente avisado só depois do deploy', tone: 'mint' },
-]
+import { useSite } from '../i18n'
+import { CV_PDF, EMAIL, LINKEDIN, WHATSAPP } from '../site'
+import { LinkedinIcon } from './icons'
 
 function AgentConsole() {
-  const [reduce] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const [count, setCount] = useState(() => (reduce ? STORY.length : 1))
+  const { c } = useSite()
+  const story = c.hero.story
+  // O HTML gerado traz a história inteira (legível sem JS); depois de hidratar, ela passa a aparecer passo a passo.
+  const [count, setCount] = useState(story.length)
+  const [animate, setAnimate] = useState(false)
 
   useEffect(() => {
-    if (reduce) return
-    // mostra um passo por vez; no fim, segura a história completa e recomeça
-    const delay = count >= STORY.length ? 5200 : 1700
-    const id = window.setTimeout(() => setCount((c) => (c >= STORY.length ? 1 : c + 1)), delay)
-    return () => window.clearTimeout(id)
-  }, [count, reduce])
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Troca intencional depois da hidratação: o HTML estático mostra tudo, o navegador anima.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setAnimate(true)
+    setCount(1)
+  }, [])
 
-  const tone = (t?: Step['tone']) =>
-    t === 'spark' ? 'text-spark' : t === 'mint' ? 'text-mint' : t === 'signal' ? 'text-signal' : 'text-soft'
+  useEffect(() => {
+    if (!animate) return
+    const delay = count >= story.length ? 5200 : 1700
+    const id = window.setTimeout(() => setCount((n) => (n >= story.length ? 1 : n + 1)), delay)
+    return () => window.clearTimeout(id)
+  }, [count, animate, story.length])
+
+  const tone = (t?: string) => (t === 'spark' ? 'text-spark' : t === 'mint' ? 'text-mint' : t === 'signal' ? 'text-signal' : 'text-soft')
 
   return (
     <div className="glass rounded-2xl border border-line/80 overflow-hidden shadow-[0_30px_80px_-30px_rgba(0,0,0,.8)]">
       <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-line/70">
-        <span className="text-[14px] text-text font-medium">Um pedido, do WhatsApp ao deploy</span>
-        <span className="text-[13px] text-muted tnum shrink-0">passo {count} de {STORY.length}</span>
+        <span className="text-[14px] text-text font-medium">{c.hero.consoleTitle}</span>
+        <span className="text-[13px] text-muted tnum shrink-0">{c.hero.consoleStep(count, story.length)}</span>
       </div>
       <ol className="px-5 py-4 flex flex-col gap-2.5 min-h-[318px]">
-        {STORY.slice(0, count).map((l, i) => (
+        {story.slice(0, count).map((l, i) => (
           <motion.li
             key={`${l.tag}-${i}`}
-            initial={{ opacity: 0, y: 6 }}
+            initial={animate ? { opacity: 0, y: 6 } : false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
             className="grid grid-cols-[78px_1fr] gap-3 items-baseline"
@@ -51,14 +50,14 @@ function AgentConsole() {
           </motion.li>
         ))}
       </ol>
-      <p className="px-5 py-3 border-t border-line/70 text-[12.5px] text-muted">Exemplo do fluxo real do zap-tarefas, explicado mais abaixo.</p>
+      <p className="px-5 py-3 border-t border-line/70 text-[12.5px] text-muted">{c.hero.consoleNote}</p>
     </div>
   )
 }
 
-const NAME = ['Douglas', 'Floriano']
-
 export default function Hero() {
+  const { c } = useSite()
+  const h = c.hero
   const ref = useRef<HTMLElement | null>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [0, -120])
@@ -67,72 +66,51 @@ export default function Hero() {
   return (
     <section ref={ref} id="inicio" data-field="sphere" className="relative min-h-[100svh] flex flex-col justify-center pt-28 pb-16">
       <motion.div style={{ y, opacity: fade }} className="page relative">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1, duration: 0.6 }}
-          className="inline-flex items-center rounded-full border border-line bg-deep/60 px-4 py-1.5 text-[14px] text-soft"
-        >
-          Aberto a novos projetos e parcerias
-        </motion.p>
+        <p className="inline-flex items-center gap-2.5 rounded-full border border-mint/40 bg-deep/70 px-4 py-1.5 text-[14px] text-text">
+          <span className="w-2 h-2 rounded-full bg-mint pulse-soft" aria-hidden />
+          {h.availability}
+        </p>
 
+        {/* O nome aparece já no HTML: é o maior texto da tela e conta para o LCP, então não começa escondido. */}
         <h1 className="mt-6 lg:mt-8 h-mega text-[clamp(3.6rem,min(13vw,15.5vh),11rem)]">
-          {NAME.map((word, wi) => (
-            <span key={word} className="block overflow-hidden pb-[0.06em]">
-              <motion.span
-                className={`block ${wi === 1 ? 'text-soft' : ''}`}
-                initial={{ y: '105%' }}
-                animate={{ y: 0 }}
-                transition={{ delay: 0.25 + wi * 0.12, duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
-              >
-                {word}
-              </motion.span>
-            </span>
-          ))}
+          <span className="block">Douglas</span>
+          <span className="block text-soft">Floriano</span>
         </h1>
 
         <div className="mt-8 lg:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-          <motion.div
-            className="lg:col-span-6 min-w-0"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.75, duration: 0.7 }}
-          >
-            <p className="font-display text-[clamp(1.35rem,2.4vw,1.9rem)] leading-snug font-medium text-text max-w-[30ch]">
-              Engenheiro de software e especialista em IA aplicada a produtos reais.
-            </p>
-            <p className="mt-5 text-soft max-w-[54ch]">
-              Desde 2020 construo sistemas que pessoas usam todos os dias: loteamentos,
-              ingressos, investimentos, restaurantes e academias. Hoje coloco agentes de IA dentro
-              desses sistemas para atender clientes, corrigir código e tomar decisões com dados,
-              sempre com uma pessoa aprovando o que importa.
-            </p>
+          <div className="lg:col-span-6 min-w-0">
+            <p className="font-display text-[clamp(1.35rem,2.4vw,1.9rem)] leading-snug font-medium text-text max-w-[32ch]">{h.role}</p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {h.facts.map((f) => <li key={f} className="chip">{f}</li>)}
+            </ul>
+            <p className="mt-5 text-soft max-w-[56ch]">{h.text}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button onClick={() => scrollToId('destaques')} className="btn btn-main">
-                Ver projetos <ArrowDown size={16} />
-              </button>
-              <a href="/cv-douglas-floriano-costa.pdf" download className="btn btn-line">
-                <Download size={16} /> Baixar currículo
-              </a>
+              <a href={CV_PDF} download className="btn btn-main"><Download size={16} aria-hidden /> {h.buttons.cv}</a>
+              <a href={LINKEDIN} target="_blank" rel="noreferrer" className="btn btn-line"><LinkedinIcon size={16} /> {h.buttons.linkedin}</a>
+              <a href={`mailto:${EMAIL}`} className="btn btn-line"><Mail size={16} aria-hidden /> {h.buttons.email}</a>
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn btn-line"><MessageCircle size={16} aria-hidden /> {h.buttons.whatsapp}</a>
             </div>
-          </motion.div>
+            <a
+              href="#destaques"
+              onClick={(e) => { e.preventDefault(); scrollToId('destaques') }}
+              className="mt-6 inline-flex items-center gap-2 text-[15px] text-signal hover:text-spark transition-colors"
+            >
+              {h.seeProjects} <ArrowDown size={15} aria-hidden />
+            </a>
+          </div>
 
-          <motion.div
-            className="lg:col-span-5 lg:col-start-8 min-w-0"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.0, duration: 0.8 }}
-          >
+          <div className="lg:col-span-5 lg:col-start-8 min-w-0">
             <AgentConsole />
-          </motion.div>
+          </div>
         </div>
       </motion.div>
 
       <motion.div
         style={{ opacity: fade }}
+        aria-hidden
         className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-[13px] text-muted"
       >
-        Role para explorar
+        {h.scrollHint}
         <span className="w-px h-10 bg-gradient-to-b from-signal to-transparent" />
       </motion.div>
     </section>

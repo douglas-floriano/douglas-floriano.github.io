@@ -87,6 +87,14 @@ img { max-width: 100%; display: block; }
   -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
 
+/* Marcador [PREENCHER: ...] de dado que ainda falta. Bem visível de propósito. */
+.fill {
+  background: rgba(255, 196, 61, 0.14); color: #FFD27A;
+  border: 1px dashed rgba(255, 196, 61, 0.55); border-radius: 6px;
+  padding: 0 6px; font-size: 0.85em; font-family: var(--font-body); font-weight: 500;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
 .shot-frame {
   border-radius: 14px; overflow: hidden;
   border: 1px solid #262E3C;

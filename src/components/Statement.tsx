@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { motion, useMotionValue, useTransform, type MotionValue } from 'framer-motion'
-
-const TEXT =
-  'Eu não trato inteligência artificial como enfeite de tela. Trato como mais um membro do time: ela lê o pedido do cliente, entende o sistema, propõe a correção, consulta o banco e explica o boleto. Eu desenho os limites, escrevo os testes e decido o que vai para produção.'
+import { useSite } from '../i18n'
 
 // As palavras acendem uma a uma e terminam todas brancas antes de a seção sair da tela.
 const END = 0.8
@@ -13,6 +11,7 @@ function Word({ word, range, progress }: { word: string; range: [number, number]
 }
 
 export default function Statement() {
+  const { c } = useSite()
   const ref = useRef<HTMLElement | null>(null)
   const scrollYProgress = useMotionValue(0)
 
@@ -30,11 +29,11 @@ export default function Statement() {
     window.addEventListener('resize', update)
     return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
   }, [scrollYProgress])
-  const words = TEXT.split(' ')
+  const words = c.statement.text.split(' ')
   const step = END / words.length
 
   return (
-    <section ref={ref} data-field="cloud" className="relative h-[170vh]" aria-label="Como enxergo a IA">
+    <section ref={ref} data-field="cloud" className="relative h-[170vh]" aria-label={c.statement.label}>
       <div className="sticky top-0 h-[100svh] flex items-center">
         <div className="page">
           <p className="h-sec text-[clamp(1.9rem,4.6vw,4.1rem)] max-w-[24ch] text-text">
