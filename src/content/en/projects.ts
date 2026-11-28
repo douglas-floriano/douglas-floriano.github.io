@@ -386,55 +386,6 @@ export const projectText: Record<string, ProjectText> = {
     ],
   },
 
-  'sala-dos-agentes': {
-    name: 'Sala dos Agentes',
-    tagline: 'A pixel art office where each Claude Code session shows up seated in its project\'s room.',
-    period: '2026',
-    status: 'in daily use',
-    context: 'With several Claude Codes open at the same time, on different projects, I lost track of which one was working and which one was idle waiting for an answer from me. Finding the right tab among ten terminals also took time.',
-    role: 'I built it alone.',
-    discovery: 'My own need, as someone who works with several agents at once.',
-    requirements: [
-      'See at a glance who is working and who is waiting',
-      'Jump to that session\'s exact terminal tab with one click',
-      'Notify when someone is waiting, with optional sound',
-      'Show the request, the history, and the command to resume the conversation',
-      'Never slow Claude down',
-      'Do not store sensitive session content',
-    ],
-    decisions: [
-      {
-        decision: 'Status through Claude Code hooks, pushed to the screen by Server-Sent Events.',
-        tradeoff: 'Live, with no polling and without touching Claude. It only sees what the hooks expose.',
-      },
-      {
-        decision: 'Hook with a 2-second limit and errors ignored.',
-        tradeoff: 'Never slows the agent. An event can be lost if the server is down.',
-      },
-      {
-        decision: 'Zero dependencies: just Node 22, with built-in SQLite.',
-        tradeoff: 'Installs in seconds. Requires Node 22 or newer.',
-      },
-      {
-        decision: 'Store only a summary of each action, never the content or the output.',
-        tradeoff: 'Protects what runs in the sessions. The detail card shows less.',
-      },
-    ],
-    ai: {
-      usage: 'The AI is what occupies the desks. The Sala calls no model at all: it watches the agents through hooks and takes me to them.',
-      limits: ['No model calls', 'Only a summary of each action, such as the command on one line or the file name'],
-    },
-    results: [
-      { value: '0', label: 'dependencies to install' },
-      { value: '8', label: 'Claude Code events tracked' },
-    ],
-    captions: [
-      'The rooms per project, the strip of who is waiting, and a session\'s detail card',
-      'Filter showing only who is working, with the timeline alongside',
-      'The room on mobile',
-    ],
-  },
-
   'claude-usage': {
     name: 'AI usage dashboard',
     tagline: 'How much AI each project, model, and automation consumes, in tokens and in money.',

@@ -285,7 +285,7 @@ const pt: Content = {
         body: 'Entrei na IB System como estagiário e fui contratado em 2021.',
       },
       {
-        when: '2020 a 2022',
+        when: '2019 a 2022',
         title: 'Análise e Desenvolvimento de Sistemas',
         org: 'FATEC Franca',
         body: 'Curso superior de tecnologia, com três anos de duração.',

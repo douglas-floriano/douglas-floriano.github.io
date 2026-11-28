@@ -285,7 +285,7 @@ const en: Content = {
         body: 'I joined IB System as an intern and was hired in 2021.',
       },
       {
-        when: '2020 to 2022',
+        when: '2019 to 2022',
         title: 'Systems Analysis and Development',
         org: 'FATEC Franca',
         body: 'Technology degree, three years long.',

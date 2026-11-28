@@ -386,55 +386,6 @@ export const projectText: Record<string, ProjectText> = {
     ],
   },
 
-  'sala-dos-agentes': {
-    name: 'Sala dos Agentes',
-    tagline: 'Um escritório em pixel art onde cada sessão do Claude Code aparece sentada na sala do seu projeto.',
-    period: '2026',
-    status: 'em uso diário',
-    context: 'Com vários Claude Codes abertos ao mesmo tempo, em projetos diferentes, eu perdia de vista qual estava trabalhando e qual estava parado esperando uma resposta minha. Achar a aba certa no meio de dez terminais também tomava tempo.',
-    role: 'Criei sozinho.',
-    discovery: 'Necessidade própria, de quem trabalha com vários agentes ao mesmo tempo.',
-    requirements: [
-      'Ver de relance quem está trabalhando e quem está esperando',
-      'Ir para a aba exata do terminal daquela sessão com um clique',
-      'Avisar quando alguém está esperando, com som opcional',
-      'Mostrar o pedido, o histórico e o comando para retomar a conversa',
-      'Nunca atrasar o Claude',
-      'Não guardar conteúdo sensível das sessões',
-    ],
-    decisions: [
-      {
-        decision: 'Status pelos hooks do Claude Code, enviado à tela por Server-Sent Events.',
-        tradeoff: 'Ao vivo, sem polling e sem mexer no Claude. Só enxerga o que os hooks expõem.',
-      },
-      {
-        decision: 'Hook com limite de 2 segundos e erro ignorado.',
-        tradeoff: 'Nunca atrasa o agente. Um evento pode se perder se o servidor estiver fora.',
-      },
-      {
-        decision: 'Zero dependências: só Node 22, com SQLite embutido.',
-        tradeoff: 'Instala em segundos. Exige Node 22 ou mais novo.',
-      },
-      {
-        decision: 'Guardar só um resumo de cada ação, nunca o conteúdo nem a saída.',
-        tradeoff: 'Protege o que roda nas sessões. A ficha mostra menos detalhe.',
-      },
-    ],
-    ai: {
-      usage: 'A IA é quem ocupa as mesas. A Sala não chama modelo nenhum: observa os agentes pelos hooks e me leva até eles.',
-      limits: ['Nenhuma chamada a modelo', 'Só um resumo de cada ação, como o comando em uma linha ou o nome do arquivo'],
-    },
-    results: [
-      { value: '0', label: 'dependências para instalar' },
-      { value: '8', label: 'eventos do Claude Code acompanhados' },
-    ],
-    captions: [
-      'As salas por projeto, a faixa de quem está esperando e a ficha de uma sessão',
-      'Filtro mostrando só quem está trabalhando, com a linha do tempo ao lado',
-      'A sala no celular',
-    ],
-  },
-
   'claude-usage': {
     name: 'Painel de uso de IA',
     tagline: 'Quanto cada projeto, modelo e automação consome de IA, em tokens e em dinheiro.',

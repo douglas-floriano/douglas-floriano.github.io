@@ -50,11 +50,6 @@ export const PROJECTS_BASE: ProjectBase[] = [
     shots: [d('zap-tarefas/02-painel-geral.webp'), d('zap-tarefas/03-tarefa.webp')],
   },
   {
-    slug: 'sala-dos-agentes', kind: 'ia', org: 'own',
-    stack: ['Node.js 22', 'node:sqlite', 'Server-Sent Events', 'Claude Code hooks', 'AppleScript', 'HTML', 'CSS', 'SVG'],
-    shots: [d('sala-dos-agentes/01-sala-e-ficha.webp'), d('sala-dos-agentes/02-filtro-trabalhando.webp'), m('sala-dos-agentes/03-mobile.webp')],
-  },
-  {
     slug: 'claude-usage', kind: 'ia', org: 'own',
     stack: ['Node.js', 'HTML', 'CSS', 'JavaScript'],
     shots: ['01-visao-geral', '03-modelos-projetos-ferramentas', '04-automacoes-claude-p', '05-sessoes', '02-visao-geral-claro-90d'].map((s) => d(`claude-usage/${s}.webp`)),
