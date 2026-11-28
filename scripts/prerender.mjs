@@ -27,7 +27,7 @@ function preloadFor(locale) {
 
 // Pré-carrega as fontes latinas do título e do texto, que pintam o LCP.
 const fonts = (await fs.readdir(path.join(dist, 'assets')))
-  .filter((f) => /^(inter|space-grotesk)-latin-wght-normal-.*\.woff2$/.test(f))
+  .filter((f) => /^(inter|fraunces)-latin-wght-normal-.*\.woff2$/.test(f))
   .map((f) => `<link rel="preload" as="font" type="font/woff2" href="/assets/${f}" crossorigin />`)
   .join('\n    ')
 
@@ -65,7 +65,7 @@ if (marks.length) {
   const total = marks.reduce((s, [, n]) => s + n, 0)
   console.warn(`\n⚠ ${total} marcadores [PREENCHER] em ${marks.length} páginas:`)
   for (const [p, n] of marks) console.warn(`  ${String(n).padStart(3)}  ${p}`)
-  // No CI (deploy), não publica com marcador sobrando. ALLOW_PLACEHOLDERS=1 libera.
+  // Os [PREENCHER] dos projetos já saem no build; se algum chegou ao HTML, vazou de um texto não filtrado. No CI (deploy) isso bloqueia; ALLOW_PLACEHOLDERS=1 libera.
   if (process.env.CI && !process.env.ALLOW_PLACEHOLDERS) {
     console.error('\nBuild bloqueado: preencha os [PREENCHER] ou rode com ALLOW_PLACEHOLDERS=1.')
     process.exit(1)

@@ -3,8 +3,8 @@ import { useSite } from '../i18n'
 
 // As palavras acendem uma a uma e terminam todas brancas antes de a seção sair da tela.
 const END = 0.8
-// Opacidade mínima: o texto é grande (≥ 30px), então 0,42 ainda passa de 3:1 de contraste.
-const MIN = 0.42
+// Opacidade mínima: o texto é grande (≥ 30px); no fundo claro, 0,55 ainda passa de 3:1 de contraste.
+const MIN = 0.55
 
 export default function Statement() {
   const { c } = useSite()

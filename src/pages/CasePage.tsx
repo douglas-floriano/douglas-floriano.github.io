@@ -19,10 +19,10 @@ function Cover({ p, onZoom }: { p: Project; onZoom: (i: number) => void }) {
     return (
       <button type="button" onClick={() => onZoom(p.shots.indexOf(desk))} className="group block w-full [perspective:1600px]" aria-label={c.case.zoom(desk.caption)}>
         <div className="shot-frame transition-transform duration-700 [transform:rotateY(-9deg)_rotateX(4deg)] group-hover:[transform:rotateY(0deg)_rotateX(0deg)]">
-          <div className="flex items-center gap-1.5 px-3.5 h-8 border-b border-[#262E3C] bg-[#10141C]" aria-hidden>
-            <span className="w-2.5 h-2.5 rounded-full bg-[#2A3242]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#2A3242]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#2A3242]" />
+          <div className="flex items-center gap-1.5 px-3.5 h-8 frame-bar" aria-hidden>
+            <span className="w-2.5 h-2.5 rounded-full bg-edge" />
+            <span className="w-2.5 h-2.5 rounded-full bg-edge" />
+            <span className="w-2.5 h-2.5 rounded-full bg-edge" />
             <span className="ml-3 text-[12px] text-muted truncate">{p.url ? p.url.replace(/^https?:\/\//, '') : p.slug}</span>
           </div>
           <img src={desk.src} alt={desk.caption} {...size(desk)} fetchPriority="high" className="w-full aspect-[16/10] object-cover object-top" />
@@ -35,7 +35,7 @@ function Cover({ p, onZoom }: { p: Project; onZoom: (i: number) => void }) {
       <div className="flex justify-center items-end gap-6 [perspective:1600px]">
         {phones.map((s, i) => (
           <button type="button" key={s.src} onClick={() => onZoom(p.shots.indexOf(s))} aria-label={c.case.zoom(s.caption)}
-            className={`w-[44%] max-w-[260px] rounded-[2.4rem] border border-[#262E3C] bg-[#0E1118] p-2 shadow-[0_50px_100px_-30px_rgba(5,7,11,.95)] transition-transform duration-700 hover:-translate-y-2 ${i === 0 ? '[transform:rotateY(12deg)]' : '[transform:rotateY(-12deg)] translate-y-10'}`}>
+            className={`w-[44%] max-w-[260px] rounded-[2.4rem] phone-frame p-2 transition-transform duration-700 hover:-translate-y-2 ${i === 0 ? '[transform:rotateY(12deg)]' : '[transform:rotateY(-12deg)] translate-y-10'}`}>
             <img src={s.src} alt={s.caption} {...size(s)} fetchPriority={i === 0 ? 'high' : undefined} className="rounded-[1.9rem] w-full aspect-[390/844] object-cover object-top" />
           </button>
         ))}
@@ -108,7 +108,7 @@ export default function CasePage({ slug }: { slug: string }) {
 
   return (
     <div className="relative min-h-screen bg-night">
-      <div aria-hidden className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top_right,rgba(46,139,255,0.16),transparent_55%)]" />
+      <div aria-hidden className="absolute inset-0 pointer-events-none glow-tr" />
 
       <header className="sticky top-0 z-20 glass border-b border-line/70">
         <div className="page h-16 flex items-center justify-between gap-4">
@@ -163,8 +163,12 @@ export default function CasePage({ slug }: { slug: string }) {
                 </li>
               ))}
             </ul>
-            <h3 className="mt-8 text-[15px] text-spark">{S.discovery}</h3>
-            <p className="mt-2 text-[16.5px] leading-[1.7] text-soft max-w-[62ch]"><Rich text={p.discovery} /></p>
+            {p.discovery && (
+              <>
+                <h3 className="mt-8 text-[15px] text-spark">{S.discovery}</h3>
+                <p className="mt-2 text-[16.5px] leading-[1.7] text-soft max-w-[62ch]"><Rich text={p.discovery} /></p>
+              </>
+            )}
           </Part>
 
           <Part n={4} id="decisoes" title={S.decisions}>
@@ -172,7 +176,7 @@ export default function CasePage({ slug }: { slug: string }) {
               {p.decisions.map((d) => (
                 <li key={d.decision} className="rounded-2xl border border-line bg-deep/60 p-6">
                   <p className="font-display text-[17.5px] leading-snug text-text"><Rich text={d.decision} /></p>
-                  <p className="mt-3 text-[15.5px] leading-relaxed text-soft"><span className="text-muted">{S.tradeoff}: </span><Rich text={d.tradeoff} /></p>
+                  {d.tradeoff && <p className="mt-3 text-[15.5px] leading-relaxed text-soft"><span className="text-muted">{S.tradeoff}: </span><Rich text={d.tradeoff} /></p>}
                 </li>
               ))}
             </ol>
@@ -198,6 +202,7 @@ export default function CasePage({ slug }: { slug: string }) {
             )}
           </Part>
 
+          {p.results.length > 0 && (
           <Part n={6} id="resultados" title={S.results}>
             <dl className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
               {p.results.map((m) => (
@@ -209,7 +214,9 @@ export default function CasePage({ slug }: { slug: string }) {
             </dl>
           </Part>
 
-          <Part n={7} id="stack" title={S.stack}>
+          )}
+
+          <Part n={p.results.length > 0 ? 7 : 6} id="stack" title={S.stack}>
             <ul className="flex flex-wrap gap-2.5">
               {p.stack.map((s) => <li key={s} className="rounded-full border border-line bg-deep/60 px-4 py-2 text-[15px] text-soft">{s}</li>)}
             </ul>

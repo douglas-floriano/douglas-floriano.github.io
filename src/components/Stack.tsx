@@ -27,7 +27,7 @@ export default function Stack() {
 
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line rounded-3xl overflow-hidden border border-line">
           {s.groups.map((g) => (
-            <div key={g.title} className={`p-7 sm:p-8 ${g.hot ? 'bg-[#141821]' : 'bg-deep'}`}>
+            <div key={g.title} className={`p-7 sm:p-8 ${g.hot ? 'bg-hot' : 'bg-deep'}`}>
               <h3 className={`font-display text-[1.35rem] font-semibold ${g.hot ? 'text-spark' : ''}`}>{g.title}</h3>
               <p className="mt-1 text-[14px] text-muted">{g.note}</p>
               <ul className="mt-5 space-y-2">
@@ -48,7 +48,7 @@ export default function Stack() {
           {[0, 1].map((k) => (
             <div key={k} className="flex shrink-0">
               {MARQUEE.map((m) => (
-                <span key={m + k} className="h-mega text-[clamp(3rem,8vw,6.5rem)] px-8 text-transparent [-webkit-text-stroke:1px_#2A3242]">{m}</span>
+                <span key={m + k} className="h-mega text-[clamp(3rem,8vw,6.5rem)] px-8 stroke-text">{m}</span>
               ))}
             </div>
           ))}

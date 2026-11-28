@@ -31,7 +31,7 @@ function AgentConsole() {
   const tone = (t?: string) => (t === 'spark' ? 'text-spark' : t === 'mint' ? 'text-mint' : t === 'signal' ? 'text-signal' : 'text-soft')
 
   return (
-    <div className="glass rounded-2xl border border-line/80 overflow-hidden shadow-[0_30px_80px_-30px_rgba(0,0,0,.8)]">
+    <div className="glass rounded-2xl border border-line/80 overflow-hidden shadow-deep">
       <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-line/70">
         <span className="text-[14px] text-text font-medium">{c.hero.consoleTitle}</span>
         <span className="text-[13px] text-muted tnum shrink-0">{c.hero.consoleStep(count, story.length)}</span>

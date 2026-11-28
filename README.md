@@ -10,7 +10,8 @@ Online: https://douglas-floriano.github.io (PT) e https://douglas-floriano.githu
 - Tailwind CSS 3 com tokens próprios (`tailwind.config.js`)
 - Framer Motion (`LazyMotion`, recursos carregados à parte) e Lenis para a rolagem
 - Canvas 2D para o campo neural do fundo (`src/components/NeuralField.tsx`)
-- Fontes self-hosted via Fontsource (Inter, Space Grotesk, JetBrains Mono)
+- Fontes self-hosted via Fontsource (Inter no texto, Fraunces nos títulos, JetBrains Mono)
+- Visual "Editorial" (papel claro, terracota): cores, raios e fontes são variáveis CSS em `src/index.css`
 
 ## Rodar
 
@@ -41,7 +42,12 @@ O HTML gerado traz todo o conteúdo, legível sem JavaScript. Seções com layou
 
 ## Marcadores [PREENCHER]
 
-Onde falta número ou fato real, o texto leva `[PREENCHER: ...]`, que aparece destacado em âmbar na página. O build lista quantos sobraram por página e, no CI, **falha** enquanto houver algum (o deploy não sai). Para publicar mesmo assim: `ALLOW_PLACEHOLDERS=1`.
+Onde falta número ou fato real, o texto leva `[PREENCHER: ...]`.
+
+- **Em desenvolvimento** (`npm run dev`) o marcador aparece destacado em âmbar.
+- **No site publicado** (`npm run build`) o trecho some e itens que ficaram vazios saem da página (resultado sem número, trade-off sem texto, seção de resultados vazia).
+- `npm run faltando` lista o que ainda falta preencher.
+- `VITE_PLACEHOLDERS=1 npm run build` gera o HTML com os marcadores visíveis, para revisar.
 
 ## Deploy
 

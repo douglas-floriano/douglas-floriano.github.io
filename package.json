@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "faltando": "grep -n \"\\[PREENCHER\" src/content/*/projects.ts || echo nada faltando",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^5.2.5",
     "@fontsource-variable/inter": "^5.2.5",
-    "@fontsource-variable/space-grotesk": "^5.2.5",
     "@fontsource/jetbrains-mono": "^5.2.5",
     "framer-motion": "^12.38.0",
     "lenis": "^1.3.26",

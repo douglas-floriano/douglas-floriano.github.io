@@ -112,6 +112,18 @@ export default function NeuralField() {
     let raf = 0
     let sparks: { a: number; b: number; t: number; s: number }[] = []
 
+    // Cores do tema (variáveis --c-field-* em index.css).
+    const col = { line: '46,139,255', dot: '220,230,245', spark: '125,182,255', a: 1 }
+    const readColors = () => {
+      const cs = getComputedStyle(document.documentElement)
+      const v = (k: string, d: string) => cs.getPropertyValue(k).trim().split(/\s+/).join(',') || d
+      col.line = v('--c-field-line', col.line)
+      col.dot = v('--c-field-dot', col.dot)
+      col.spark = v('--c-field-spark', col.spark)
+      col.a = parseFloat(cs.getPropertyValue('--field-a')) || 0
+    }
+    readColors()
+
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2)
       w = window.innerWidth
@@ -184,14 +196,14 @@ export default function NeuralField() {
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
-      const A = lay.alpha
+      const A = lay.alpha * col.a
 
       const bucket = (depth: number) => Math.min(BUCKETS - 1, Math.max(0, Math.floor(depth * BUCKETS)))
 
       ctx.lineWidth = 0.6
       for (let b = 0; b < BUCKETS; b++) {
         const depthMid = (b + 0.5) / BUCKETS
-        ctx.strokeStyle = `rgba(46,139,255,${(0.05 + depthMid * 0.22) * A})`
+        ctx.strokeStyle = `rgba(${col.line},${(0.05 + depthMid * 0.22) * A})`
         ctx.beginPath()
         for (let i = 0; i < N; i++) {
           const nb = tgt.nb[i]
@@ -208,7 +220,7 @@ export default function NeuralField() {
       for (let b = 0; b < BUCKETS; b++) {
         const depthMid = (b + 0.5) / BUCKETS
         const r = 0.6 + depthMid * 1.6
-        ctx.fillStyle = `rgba(220,230,245,${(0.25 + depthMid * 0.6) * A})`
+        ctx.fillStyle = `rgba(${col.dot},${(0.25 + depthMid * 0.6) * A})`
         ctx.beginPath()
         for (let i = 0; i < N; i++) {
           if (bucket((1 - proj[i * 3 + 2]) / 2) !== b) continue
@@ -232,8 +244,8 @@ export default function NeuralField() {
           const x = proj[s.a * 3] + (proj[s.b * 3] - proj[s.a * 3]) * s.t
           const y = proj[s.a * 3 + 1] + (proj[s.b * 3 + 1] - proj[s.a * 3 + 1]) * s.t
           const g = ctx.createRadialGradient(x, y, 0, x, y, 7)
-          g.addColorStop(0, `rgba(125,182,255,${0.95 * A})`)
-          g.addColorStop(1, 'rgba(125,182,255,0)')
+          g.addColorStop(0, `rgba(${col.spark},${0.95 * A})`)
+          g.addColorStop(1, `rgba(${col.spark},0)`)
           ctx.fillStyle = g
           ctx.beginPath()
           ctx.arc(x, y, 7, 0, Math.PI * 2)

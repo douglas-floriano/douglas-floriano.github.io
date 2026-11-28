@@ -20,10 +20,10 @@ function Screen({ p, lazy }: { p: Project; lazy?: boolean }) {
   if (desk) {
     return (
       <div className="shot-frame">
-        <div className="flex items-center gap-1.5 px-3.5 h-8 border-b border-[#262E3C] bg-[#10141C]">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#2A3242]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#2A3242]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#2A3242]" />
+        <div className="flex items-center gap-1.5 px-3.5 h-8 frame-bar">
+          <span className="w-2.5 h-2.5 rounded-full bg-edge" />
+          <span className="w-2.5 h-2.5 rounded-full bg-edge" />
+          <span className="w-2.5 h-2.5 rounded-full bg-edge" />
           <span className="ml-3 text-[12px] text-muted truncate">{p.url ? p.url.replace(/^https?:\/\//, '') : p.slug}</span>
         </div>
         <img src={desk.src} alt={desk.caption} width={1440} height={900} loading={lazy ? 'lazy' : undefined} decoding="async" className="w-full aspect-[16/10] object-cover object-top" />
@@ -33,7 +33,7 @@ function Screen({ p, lazy }: { p: Project; lazy?: boolean }) {
   return (
     <div className="flex justify-center items-end gap-6 h-full">
       {phones.map((s, i) => (
-        <div key={s.src} className={`w-[42%] max-w-[250px] rounded-[2.2rem] border border-[#262E3C] bg-[#0E1118] p-2 shadow-[0_40px_80px_-30px_rgba(5, 7, 11,.9)] ${i === 1 ? 'translate-y-8' : ''}`}>
+        <div key={s.src} className={`w-[42%] max-w-[250px] rounded-[2.2rem] phone-frame p-2 ${i === 1 ? 'translate-y-8' : ''}`}>
           <img src={s.src} alt={s.caption} width={390} height={844} loading={lazy ? 'lazy' : undefined} decoding="async" className="rounded-[1.7rem] w-full aspect-[390/844] object-cover object-top" />
         </div>
       ))}
@@ -189,7 +189,7 @@ export default function Showcase() {
                 onClick={() => goTo(k)}
                 className={`relative px-4 py-2 rounded-full text-[14px] border transition-colors ${k === active ? 'bg-text text-night border-text' : 'border-line text-soft hover:border-signal'}`}
               >
-                <span className="tnum opacity-60 mr-2">{String(k + 1).padStart(2, '0')}</span>{proj.name}
+                <span className="tnum mr-2">{String(k + 1).padStart(2, '0')}</span>{proj.name}
               </button>
             ))}
           </div>

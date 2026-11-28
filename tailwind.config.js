@@ -1,4 +1,7 @@
 /** @type {import('tailwindcss').Config} */
+// Cores e raios vêm de variáveis CSS (src/index.css), assim o visual inteiro troca só mudando as variáveis.
+const c = (name) => `rgb(var(--c-${name}) / <alpha-value>)`
+
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
@@ -6,19 +9,26 @@ export default {
       fontFamily: {
         sans: ['var(--font-body)'],
         display: ['var(--font-display)'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        mono: ['var(--font-mono)'],
       },
       colors: {
-        night: '#0B0E14',
-        deep: '#11151D',
-        deep2: '#161B26',
-        line: '#1E2430',
-        text: '#F2F5FA',
-        soft: '#C9D1DE',
-        muted: '#8A94A6',
-        signal: '#2E8BFF',
-        spark: '#7DB6FF',
-        mint: '#7FE0C2',
+        night: c('night'),
+        deep: c('deep'),
+        deep2: c('deep2'),
+        line: c('line'),
+        edge: c('edge'),
+        text: c('text'),
+        soft: c('soft'),
+        muted: c('muted'),
+        signal: c('signal'),
+        spark: c('spark'),
+        mint: c('mint'),
+      },
+      borderRadius: {
+        xl: 'var(--r-xl)',
+        '2xl': 'var(--r-2xl)',
+        '3xl': 'var(--r-3xl)',
+        full: 'var(--r-full)',
       },
     },
   },
