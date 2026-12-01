@@ -479,6 +479,55 @@ export const projectText: Record<string, ProjectText> = {
     ],
   },
 
+  'domi-agenda': {
+    name: 'Domi Agenda',
+    tagline: 'Agenda online pra salão de beleza: a cliente marca por um link com a cara do salão e o WhatsApp do próprio salão confirma.',
+    period: '2026 até hoje',
+    status: 'em produção, com salões reais usando',
+    context: 'Salões pequenos marcam horário pelo WhatsApp, na conversa, e perdem tempo respondendo "tem horário sexta?". Faltas sem aviso deixam buraco na agenda e serviços longos, como coloração, travam a profissional mesmo na pausa da tinta.',
+    role: 'Desenvolvi com o Miguel (MGD Tech): produto, backend, front, infraestrutura e o fork da Evolution GO pros botões do WhatsApp.',
+    discovery: 'Começou com a prima e a irmã, que atendem em salão próprio. Acompanhei como elas marcam, remarcam e cobram sinal pelo WhatsApp e virei isso em regra configurável por salão.',
+    requirements: [
+      'Link de agendamento com a cor, a logo e a letra do salão',
+      'Serviço em etapas: a pausa da tinta libera a profissional',
+      'Confirmação, lembrete e confirmação de presença com botões no WhatsApp do salão',
+      'Sinal e pagamento por Pix copia e cola já com o valor',
+      'Painel com agenda por profissional, conversas, clientes, equipe e comissão',
+      'Assinatura self-serve com 7 dias grátis, cartão e CPF/CNPJ (Mercado Pago)',
+      'Página "link da bio" pro Instagram de cada salão',
+      'Plataforma da DFC com verificação em duas etapas obrigatória',
+    ],
+    decisions: [
+      {
+        decision: 'Tudo configurável por salão (aprovação manual ou automática, sinal, prazos, mensagens) em vez de um jeito só.',
+        tradeoff: 'Atende salão de bairro e clínica de estética com o mesmo código. Mais combinações pra testar.',
+      },
+      {
+        decision: 'Conflito de agenda garantido no banco (tstzrange + EXCLUDE USING gist no Postgres).',
+        tradeoff: 'Duas clientes nunca pegam o mesmo horário, mesmo com cliques simultâneos. Prende o projeto ao Postgres.',
+      },
+      {
+        decision: 'Fork próprio da Evolution GO pra enviar o nó biz e os botões chegarem no WhatsApp.',
+        tradeoff: 'Botões de verdade sem a API oficial da Meta. Passo a manter o fork quando a versão oficial mudar.',
+      },
+      {
+        decision: 'Um servidor só (VPS no Brasil) com Docker, deploy só de código em segundos e backup cifrado diário fora do servidor.',
+        tradeoff: 'Custo baixo e resposta de 0,1 a 0,3 s. Escala vertical até precisar separar serviços.',
+      },
+    ],
+    results: [
+      { value: '0,1–0,3 s', label: 'resposta das páginas em produção' },
+      { value: '200+', label: 'testes automáticos antes de cada deploy' },
+      { value: '3', label: 'planos self-serve com 7 dias grátis' },
+      { value: '9', label: 'segmentos de beleza atendidos' },
+    ],
+    captions: [
+      'Landing com o celular que muda de cor e letra conforme o salão escolhe',
+      'Agendamento no celular: serviços por categoria com preço e duração',
+      'Link da bio do salão, pronto pro Instagram',
+    ],
+  },
+
   mandapedir: {
     name: 'MandaPedir',
     tagline: 'Sistema para bar e restaurante: salão, cozinha, delivery e mesa por QR na mesma fila.',

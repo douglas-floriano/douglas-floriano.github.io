@@ -60,6 +60,11 @@ export const PROJECTS_BASE: ProjectBase[] = [
     shots: [...['02-resultado', '04-arranjo-partitura-tablatura', '03-melodia-cifra', '05-fidelidade', '01-inicio'].map((s) => d(`transcritor-musical/${s}.webp`)), m('transcritor-musical/06-mobile.webp')],
   },
   {
+    slug: 'domi-agenda', kind: 'saas', org: 'own', featured: true, logo: P + 'logos/domi-agenda.svg', url: 'https://domiagenda.com.br',
+    stack: ['Laravel 13', 'PHP 8.4', 'PostgreSQL 16', 'React 19', 'Vite', 'Tailwind v4', 'Evolution GO (fork próprio)', 'Mercado Pago', 'Docker', 'GitHub Actions'],
+    shots: [d('domi-agenda/landing.webp'), m('domi-agenda/agendar-servicos.webp'), m('domi-agenda/links.webp')],
+  },
+  {
     slug: 'mandapedir', kind: 'saas', org: 'own', featured: true, logo: P + 'logos/mandapedir.svg',
     stack: ['Laravel 12', 'React', 'Vite', 'MariaDB', 'Evolution API', 'Google Maps', 'Mercado Pago', 'Docker', 'Oracle Cloud'],
     shots: [

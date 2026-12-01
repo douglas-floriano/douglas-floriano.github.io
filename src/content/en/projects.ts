@@ -479,6 +479,55 @@ export const projectText: Record<string, ProjectText> = {
     ],
   },
 
+  'domi-agenda': {
+    name: 'Domi Agenda',
+    tagline: 'Online booking for beauty salons: clients book through a link with the salon\'s look, and the salon\'s own WhatsApp confirms.',
+    period: '2026 to present',
+    status: 'in production, used by real salons',
+    context: 'Small salons book appointments over WhatsApp chats and lose time answering "any slot on Friday?". No-shows leave gaps, and long services like hair coloring block the stylist even during the dye\'s waiting time.',
+    role: 'Built with Miguel (MGD Tech): product, backend, frontend, infrastructure, and the Evolution GO fork for WhatsApp buttons.',
+    discovery: 'It started with my cousin and my sister, who run their own salons. I followed how they book, reschedule, and collect deposits over WhatsApp and turned that into per-salon configurable rules.',
+    requirements: [
+      'Booking link with the salon\'s color, logo, and font',
+      'Multi-step services: the dye waiting time frees the stylist',
+      'Confirmation, reminder, and attendance check with buttons on the salon\'s WhatsApp',
+      'Deposit and payment via PIX copy-and-paste with the amount filled in',
+      'Dashboard with per-stylist calendar, chats, clients, team, and commission',
+      'Self-serve subscription with a 7-day free trial, card, and tax ID (Mercado Pago)',
+      '"Link in bio" page for each salon\'s Instagram',
+      'DFC platform admin with mandatory two-factor authentication',
+    ],
+    decisions: [
+      {
+        decision: 'Everything configurable per salon (manual or automatic approval, deposit, deadlines, messages) instead of one fixed flow.',
+        tradeoff: 'Serves a neighborhood salon and an aesthetics clinic with the same code. More combinations to test.',
+      },
+      {
+        decision: 'Calendar conflicts enforced in the database (tstzrange + EXCLUDE USING gist in Postgres).',
+        tradeoff: 'Two clients never get the same slot, even with simultaneous clicks. Ties the project to Postgres.',
+      },
+      {
+        decision: 'Own fork of Evolution GO to send the biz node so buttons reach WhatsApp.',
+        tradeoff: 'Real buttons without Meta\'s official API. I maintain the fork when upstream changes.',
+      },
+      {
+        decision: 'A single server (VPS in Brazil) with Docker, code-only deploys in seconds, and a daily encrypted off-site backup.',
+        tradeoff: 'Low cost and 0.1–0.3 s responses. Scales vertically until services need splitting.',
+      },
+    ],
+    results: [
+      { value: '0.1–0.3 s', label: 'page response in production' },
+      { value: '200+', label: 'automated tests before every deploy' },
+      { value: '3', label: 'self-serve plans with a 7-day free trial' },
+      { value: '9', label: 'beauty segments covered' },
+    ],
+    captions: [
+      'Landing page with a phone that changes color and font as the salon picks',
+      'Booking on mobile: services by category with price and duration',
+      'The salon\'s link-in-bio page, ready for Instagram',
+    ],
+  },
+
   mandapedir: {
     name: 'MandaPedir',
     tagline: 'System for bars and restaurants: dining room, kitchen, delivery, and QR table ordering in the same queue.',
