@@ -10,3 +10,5 @@ export const OG_IMAGE = '/og.png?v=dfc'
 // Primeiro ano de trabalho como dev (estágio na IB System).
 export const CAREER_START = 2020
 export const yearsOfExperience = () => new Date().getFullYear() - CAREER_START
+// Site da empresa (produtos e serviços ficam lá; aqui só a menção).
+export const DFC_URL = 'https://dfctech.com.br'

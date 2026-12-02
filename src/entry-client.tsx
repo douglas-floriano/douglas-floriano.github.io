@@ -1,9 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 // Fontes servidas pelo próprio site (sem CSS de terceiro bloqueando a primeira pintura).
-import '@fontsource-variable/inter/wght.css'
-import '@fontsource-variable/fraunces/wght.css'
-import '@fontsource/jetbrains-mono/latin-400.css'
+import '@fontsource-variable/bricolage-grotesque/opsz.css'
+import '@fontsource-variable/literata/wght.css'
 import './index.css'
 import App from './App'
 import { SiteProvider, buildSite } from './i18n'

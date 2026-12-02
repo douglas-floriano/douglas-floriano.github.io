@@ -1,13 +1,11 @@
 import { useEffect } from 'react'
-import NeuralField from '../components/NeuralField'
+import { useSite } from '../i18n'
 import Nav from '../components/Nav'
 import Hero from '../components/Hero'
-import Statement from '../components/Statement'
-import Showcase from '../components/Showcase'
-import AISection from '../components/AISection'
-import Pipeline from '../components/Pipeline'
+import About from '../components/About'
+import Now from '../components/Now'
+import Principles from '../components/Principles'
 import Projects from '../components/Projects'
-import Process from '../components/Process'
 import Stack from '../components/Stack'
 import Journey from '../components/Journey'
 import Contact from '../components/Contact'
@@ -16,7 +14,10 @@ import { scrollToId } from '../lib/smooth'
 import { casePath } from '../routes'
 import { SLUGS } from '../data/projects'
 
+// Página pessoal, em primeira pessoa: quem eu sou, o que faço agora, como trabalho, o que construí.
+// Produtos e serviços da empresa ficam no site da DFC Tech Solutions.
 export default function Home() {
+  const { c } = useSite()
   useEffect(() => {
     const hash = decodeURIComponent(window.location.hash.slice(1))
     // Links antigos (#projeto/slug) abriam um modal; hoje cada caso tem página própria.
@@ -25,8 +26,6 @@ export default function Home() {
       window.location.replace(casePath('pt', legacy[1]))
       return
     }
-    // Depois de hidratar, algumas seções trocam de altura (versões largas no desktop).
-    // Reposiciona na âncora pedida para não cair no lugar errado.
     if (hash && document.getElementById(hash)) {
       const id = window.setTimeout(() => scrollToId(hash), 120)
       return () => window.clearTimeout(id)
@@ -35,22 +34,19 @@ export default function Home() {
 
   return (
     <>
-      <NeuralField />
-      <div aria-hidden className="fixed inset-0 z-0 pointer-events-none glow-top" />
+      <a href="#sobre" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] btn btn-main">{c.nav.skip}</a>
       <Nav />
-      <main className="relative z-10">
+      <main className="relative">
         <Hero />
-        <Showcase />
-        <Statement />
-        <AISection />
-        <Pipeline />
+        <About />
+        <Now />
+        <Principles />
         <Projects />
-        <Process />
         <Stack />
         <Journey />
         <Contact />
       </main>
-      <div className="relative z-10"><Footer /></div>
+      <Footer />
     </>
   )
 }

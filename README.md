@@ -1,6 +1,8 @@
 # Portfólio de Douglas Floriano Costa
 
-Desenvolvedor full stack sênior e especialista em IA aplicada. Site pessoal em português e inglês, com estudos de caso dos projetos e telas reais.
+Página pessoal, em primeira pessoa: quem eu sou, o que faço agora, como trabalho, trajetória, stack e projetos (com estudos de caso e telas reais). Em português e inglês.
+
+Produtos e serviços da empresa ficam no site da DFC Tech Solutions (https://dfctech.com.br); aqui ela aparece só no bloco "Agora", na trajetória, no contato e no rodapé.
 
 Online: https://douglas-floriano.github.io (PT) e https://douglas-floriano.github.io/en/ (EN)
 
@@ -8,10 +10,10 @@ Online: https://douglas-floriano.github.io (PT) e https://douglas-floriano.githu
 
 - React 19, Vite e TypeScript, com HTML estático gerado no build (prerender próprio, sem framework)
 - Tailwind CSS 3 com tokens próprios (`tailwind.config.js`)
-- Framer Motion (`LazyMotion`, recursos carregados à parte) e Lenis para a rolagem
-- Canvas 2D para o campo neural do fundo (`src/components/NeuralField.tsx`)
-- Fontes self-hosted via Fontsource (Inter no texto, Fraunces nos títulos, JetBrains Mono)
-- Visual "Editorial" (papel claro, terracota): cores, raios e fontes são variáveis CSS em `src/index.css`
+- Framer Motion (`LazyMotion`, recursos carregados à parte, usado nas páginas de caso) e Lenis para a rolagem
+- Fontes self-hosted via Fontsource (Bricolage Grotesque nos títulos e na interface, Literata no texto corrido)
+- Visual "Anil e ipê": fundo cal frio, texto e blocos em anil, destaque amarelo-ipê. Cores, raios e fontes são variáveis CSS em `src/index.css`
+- Home: `Hero` (topo anil com retrato), `About`, `Now` (DFC e dia a dia), `Principles`, `Projects`, `Stack`, `Journey`, `Contact`
 
 ## Rodar
 
@@ -30,7 +32,7 @@ npm run preview  # serve o dist/ (a 404 do preview não é a do GitHub Pages)
 
 Rotas: `/` e `/projetos/<slug>/` em português; `/en/` e `/en/projects/<slug>/` em inglês.
 
-O HTML gerado traz todo o conteúdo, legível sem JavaScript. Seções com layout que depende da largura da tela (vitrine, IA, fluxo) saem na versão empilhada e trocam depois de hidratar (`useIsWide`, `useMounted` em `src/lib/hooks.ts`).
+O HTML gerado traz todo o conteúdo, legível sem JavaScript.
 
 ## Onde mexer
 
@@ -38,11 +40,11 @@ O HTML gerado traz todo o conteúdo, legível sem JavaScript. Seções com layou
 - Estudos de caso: `src/content/<idioma>/projects.ts` (contexto, papel, requisitos, decisões, IA, resultados). As legendas das telas seguem a ordem de `shots`.
 - Dados que não mudam com o idioma (slug, stack, telas, logo, destaque): `src/data/projects.ts`.
 - Telas: `public/projects/<slug>/NN-nome.webp`. Capturas em 1440x900 (desktop) ou 390x844 (celular), convertidas com `cwebp -q 80`.
-- Forma do fundo por seção: atributo `data-field` (`sphere`, `helix`, `grid`, `cloud`, `torus`) em cada `<section>`.
+- Foto: o retrato do topo mostra as iniciais até existir uma foto (ver o comentário `PREENCHER` em `src/components/Hero.tsx`).
 
 ## Marcadores [PREENCHER]
 
-Onde falta número ou fato real, o texto leva `[PREENCHER: ...]`.
+Onde falta número ou fato real nos estudos de caso, o texto leva `[PREENCHER: ...]`. Na home (texto pessoal), o que falta fica como comentário `// PREENCHER:` em `src/content/<idioma>/index.ts` ou `{/* PREENCHER: ... */}` nos componentes, com um texto neutro provisório no lugar.
 
 - **Em desenvolvimento** (`npm run dev`) o marcador aparece destacado em âmbar.
 - **No site publicado** (`npm run build`) o trecho some e itens que ficaram vazios saem da página (resultado sem número, trade-off sem texto, seção de resultados vazia).

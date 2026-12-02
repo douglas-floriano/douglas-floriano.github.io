@@ -23,6 +23,9 @@ export default {
         signal: c('signal'),
         spark: c('spark'),
         mint: c('mint'),
+        ink: c('ink'),
+        paper: c('paper'),
+        ipe: c('ipe'),
       },
       borderRadius: {
         xl: 'var(--r-xl)',

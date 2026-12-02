@@ -27,7 +27,7 @@ function preloadFor(locale) {
 
 // Pré-carrega as fontes latinas do título e do texto, que pintam o LCP.
 const fonts = (await fs.readdir(path.join(dist, 'assets')))
-  .filter((f) => /^(inter|fraunces)-latin-wght-normal-.*\.woff2$/.test(f))
+  .filter((f) => /^(bricolage-grotesque-latin-opsz|literata-latin-wght)-normal-.*\.woff2$/.test(f))
   .map((f) => `<link rel="preload" as="font" type="font/woff2" href="/assets/${f}" crossorigin />`)
   .join('\n    ')
 

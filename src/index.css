@@ -3,53 +3,45 @@
 @tailwind utilities;
 
 :root {
-  /* Visual "Editorial": papel claro, serifa nos títulos, terracota. Cores em canais RGB para o Tailwind aceitar opacidade (bg-deep/70). */
-  --c-night: 244 241 234;
-  --c-deep: 251 249 244;
-  --c-deep2: 236 231 220;
-  --c-line: 216 208 192;
-  --c-edge: 200 190 172;
-  --c-text: 22 20 17;
-  --c-soft: 58 53 46;
-  --c-muted: 100 93 82;
-  --c-signal: 170 60 26;
-  --c-spark: 120 40 14;
-  --c-mint: 34 120 78;
+  /* Visual "Anil e ipê": fundo cal frio, texto em anil, destaque amarelo-ipê (a árvore que pinta o interior paulista em agosto).
+     Cores em canais RGB para o Tailwind aceitar opacidade (bg-deep/70). */
+  --c-night: 242 243 246;
+  --c-deep: 250 250 252;
+  --c-deep2: 229 232 240;
+  --c-line: 211 215 227;
+  --c-edge: 178 184 204;
+  --c-text: 27 32 64;
+  --c-soft: 55 61 94;
+  --c-muted: 90 96 126;
+  --c-signal: 48 62 170;
+  --c-spark: 30 40 128;
+  --c-mint: 30 116 80;
+  --c-ink: 27 32 64;
+  --c-paper: 244 245 249;
+  --c-ipe: 242 179 61;
   --c-frame: 255 255 255;
-  --c-frame-bar: 246 243 236;
-  --c-frame-line: 216 208 192;
-  --c-hot: 241 234 220;
-  --c-btn-line: 170 160 142;
+  --c-frame-bar: 240 242 247;
+  --c-frame-line: 211 215 227;
   --c-btn: var(--c-text);
-  --c-btn-ink: var(--c-night);
-  --c-shadow: 70 50 30;
-  --shadow-a: .28;
+  --c-btn-ink: var(--c-paper);
+  --c-btn-line: 160 166 190;
+  --c-shadow: 27 32 64;
+  --shadow-a: .22;
   --c-fill: 130 80 0;
-  --glow-a: .06;
-  --glass-a: .82;
+  --glow-a: .07;
+  --glass-a: .86;
   --glass-blur: 14px;
-  /* Campo neural do fundo */
-  --c-field-line: 170 60 26;
-  --c-field-dot: 40 34 28;
-  --c-field-spark: 170 60 26;
-  --field-a: .5;
 
-  --r-xl: .5rem;
-  --r-2xl: .6rem;
-  --r-3xl: .8rem;
+  --r-xl: .7rem;
+  --r-2xl: 1rem;
+  --r-3xl: 1.4rem;
   --r-full: 9999px;
 
   color-scheme: light;
-  --font-display: 'Fraunces Variable', Georgia, serif;
-  --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --mega-weight: 560;
-  --mega-style: normal;
-  --mega-case: none;
-  --mega-track: -0.035em;
-  --mega-lh: .95;
-  --sec-weight: 520;
-  --sec-track: -0.025em;
+  /* Bricolage Grotesque nos títulos e na interface; Literata no texto corrido, que aqui é quase uma carta. */
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Literata Variable', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html { background: rgb(var(--c-night)); overflow-x: clip; }
@@ -62,14 +54,15 @@ body {
   color: rgb(var(--c-text));
   font-family: var(--font-body);
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 
 * { box-sizing: border-box; }
 img { max-width: 100%; display: block; }
-::selection { background: rgb(var(--c-signal)); color: rgb(var(--c-night)); }
-:focus-visible { outline: 2px solid rgb(var(--c-spark)); outline-offset: 3px; border-radius: 6px; }
+::selection { background: rgb(var(--c-ipe)); color: rgb(var(--c-ink)); }
+:focus-visible { outline: 2px solid rgb(var(--c-signal)); outline-offset: 3px; border-radius: 6px; }
+.on-ink :focus-visible { outline-color: rgb(var(--c-ipe)); }
 
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: rgb(var(--c-night)); }
@@ -80,40 +73,42 @@ img { max-width: 100%; display: block; }
 
 .h-mega {
   font-family: var(--font-display);
-  font-weight: var(--mega-weight);
-  font-style: var(--mega-style);
-  text-transform: var(--mega-case);
-  letter-spacing: var(--mega-track);
-  line-height: var(--mega-lh);
+  font-optical-sizing: auto;
+  font-weight: 720;
+  letter-spacing: -0.025em;
+  line-height: .94;
 }
 .h-sec {
   font-family: var(--font-display);
-  font-weight: var(--sec-weight);
-  letter-spacing: var(--sec-track);
-  line-height: 1.02;
+  font-optical-sizing: auto;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
 }
 
 @layer components {
 .page { width: 100%; max-width: 1280px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
 @media (min-width: 768px) { .page { padding-left: 40px; padding-right: 40px; } }
 
-.kicker { color: rgb(var(--c-signal)); font-size: 15px; font-weight: 500; }
-
 .chip {
   display: inline-flex; align-items: center;
   padding: 4px 10px; border-radius: var(--r-full);
   border: 1px solid rgb(var(--c-line)); color: rgb(var(--c-soft));
-  font-size: 13px; line-height: 1.4; white-space: nowrap;
+  font-family: var(--font-display); font-size: 13.5px; line-height: 1.4; white-space: nowrap;
 }
 
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
   padding: 13px 22px; border-radius: var(--r-full);
-  font-weight: 600; font-size: 15px;
+  font-family: var(--font-display); font-weight: 600; font-size: 15.5px; line-height: 1.2;
   transition: background-color .2s, color .2s, border-color .2s, transform .2s;
 }
 .btn-main { background: rgb(var(--c-btn)); color: rgb(var(--c-btn-ink)); }
-.btn-main:hover { background: rgb(var(--c-spark)); color: rgb(var(--c-night)); }
+.btn-main:hover { background: rgb(var(--c-signal)); color: rgb(var(--c-paper)); }
+.btn-ipe { background: rgb(var(--c-ipe)); color: rgb(var(--c-ink)); }
+.btn-ipe:hover { background: rgb(var(--c-paper)); }
+.btn-ghost { border: 1px solid rgb(var(--c-paper) / .35); color: rgb(var(--c-paper)); }
+.btn-ghost:hover { border-color: rgb(var(--c-ipe)); color: rgb(var(--c-ipe)); }
 .btn-line { border: 1px solid rgb(var(--c-btn-line)); color: rgb(var(--c-text)); }
 .btn-line:hover { border-color: rgb(var(--c-signal)); color: rgb(var(--c-signal)); }
 
@@ -140,22 +135,17 @@ img { max-width: 100%; display: block; }
 .phone-frame { border: 1px solid rgb(var(--c-frame-line)); background: rgb(var(--c-frame)); box-shadow: 0 40px 80px -30px rgb(var(--c-shadow) / var(--shadow-a)); }
 .frame-bar { border-bottom: 1px solid rgb(var(--c-frame-line)); background: rgb(var(--c-frame-bar)); }
 .shadow-deep { box-shadow: 0 30px 80px -30px rgb(var(--c-shadow) / var(--shadow-a)); }
-.bg-hot { background: rgb(var(--c-hot)); }
-.glow-top { background: radial-gradient(ellipse at top, rgb(var(--c-signal) / var(--glow-a)), transparent 60%); }
 .glow-tr { background: radial-gradient(ellipse at top right, rgb(var(--c-signal) / calc(var(--glow-a) * 1.6)), transparent 55%); }
-.stroke-text { color: transparent; -webkit-text-stroke: 1px rgb(var(--c-edge)); }
 
 }
 
 @keyframes pulse-soft { 0%,100% { opacity: .5 } 50% { opacity: 1 } }
 .pulse-soft { animation: pulse-soft 2.4s ease-in-out infinite; }
 
-@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
-.marquee { animation: marquee 48s linear infinite; }
+/* Entrada do topo: a única animação que roda sozinha. As linhas sobem em sequência (--i). */
+@keyframes rise { from { opacity: 0; transform: translateY(.35em) } to { opacity: 1; transform: none } }
+.rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms + 80ms); }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
 }
-
-/* Statement: opacidade de cada palavra a partir do progresso --p da seção (ver Statement.tsx). Sem JS, --p não existe e tudo fica visível. */
-.statement span { opacity: clamp(var(--min), calc(var(--min) + (var(--p, 1) - var(--a)) * var(--k) * (1 - var(--min))), 1); transition: opacity .12s linear; }

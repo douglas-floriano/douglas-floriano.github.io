@@ -1,8 +1,6 @@
 import type { Kind, Org, ProjectText } from '../data/types'
 import type { Locale } from '../routes'
 
-type Tone = 'spark' | 'mint' | 'signal'
-
 // Todo texto visível do site, um objeto por idioma.
 export type Content = {
   locale: Locale
@@ -20,74 +18,60 @@ export type Content = {
   langSwitch: { label: string; short: string }
   nav: {
     links: { id: string; label: string }[]
-    columns: [string, string, string]
-    usesAI: string
-    projectsCount: (n: number) => string
-    seeSection: string
     cta: string
     openMenu: string
     closeMenu: string
     home: string
     sections: string
+    skip: string
   }
   hero: {
-    availability: string
-    role: string
-    facts: string[]
-    text: string
-    buttons: { cv: string; linkedin: string; email: string; whatsapp: string }
-    seeProjects: string
-    consoleTitle: string
-    consoleStep: (i: number, n: number) => string
-    consoleNote: string
-    story: { tag: string; text: string; tone?: Tone }[]
-    scrollHint: string
-  }
-  showcase: { kicker: string; title: string; hintWide: string; hintNarrow: string; readCase: string; open: string; openAria: (name: string) => string }
-  statement: { label: string; text: string }
-  ai: {
-    kicker: string
-    title: string
+    hello: string
+    name: string
     intro: string
-    inProduction: string
-    of: (i: number, n: number) => string
-    caps: { title: string; body: string; flow: string[]; where: string }[]
+    now: string
+    nowLink: string
+    photoAlt: string
+    buttons: { cv: string; linkedin: string; email: string; github: string }
   }
-  pipeline: {
-    label: string
-    kicker: string
+  about: {
     title: string
-    step: (i: number, n: number) => string
-    steps: { name: string; title: string; body: string; detail: string[] }[]
+    paragraphs: string[]
+    factsTitle: string
+    facts: { label: string; value: string }[]
   }
+  now: {
+    title: string
+    dfc: { body: string; link: string }
+    others: { title: string; body: string }[]
+  }
+  principles: { title: string; intro: string; proofLabel: string; items: { title: string; body: string; proof: string }[] }
   projects: {
-    kicker: string
     title: string
     intro: string
     groups: Record<Org, { title: string; intro: string }>
-    stats: { projects: string; featured: string; withAI: string }
     seeCase: string
+    usesAI: string
   }
-  how: { kicker: string; title: string; intro: string; proofLabel: string; steps: { title: string; body: string; proof: string }[] }
   skills: {
-    kicker: string
     title: string
     intro: string
-    keywordsTitle: string
     keywords: string[]
-    groups: { title: string; note: string; items: string[]; hot?: boolean }[]
+    groups: { title: string; items: string[] }[]
   }
-  journey: { kicker: string; title: string; entries: { when: string; title: string; org: string; body: string }[] }
+  journey: { title: string; entries: { when: string; title: string; org: string; body: string; link?: string }[] }
   contact: {
-    kicker: string
     title: string
     text: string
+    company: string
+    companyLink: string
     email: string
     whatsapp: string
     copied: string
+    copy: string
     cv: string
   }
-  footer: { line: string; made: string }
+  footer: { line: string; founder: string }
   case: {
     back: string
     prev: (name: string) => string

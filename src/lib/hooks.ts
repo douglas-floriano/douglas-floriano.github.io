@@ -9,16 +9,3 @@ export function useMounted() {
   useIsoLayoutEffect(() => startTransition(() => setMounted(true)), [])
   return mounted
 }
-
-// Layout largo só depois de hidratar: o HTML estático sempre traz a versão empilhada, que funciona sem JS.
-export function useIsWide(min = 1024) {
-  const [wide, setWide] = useState(false)
-  useIsoLayoutEffect(() => {
-    // Transição: o React monta a versão larga em pedaços, sem travar a página logo depois de hidratar.
-    const update = () => startTransition(() => setWide(window.innerWidth >= min))
-    update()
-    window.addEventListener('resize', update)
-    return () => window.removeEventListener('resize', update)
-  }, [min])
-  return wide
-}
