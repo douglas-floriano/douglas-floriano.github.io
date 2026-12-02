@@ -7,14 +7,12 @@ import { GithubIcon, LinkedinIcon } from './icons'
 
 const step = (i: number) => ({ '--i': i }) as CSSProperties
 
-// Retrato redondo em amarelo-ipê. Enquanto não houver foto, mostra as iniciais.
+// Retrato redondo com aro amarelo-ipê (foto do LinkedIn, public/douglas.webp 600x600).
 function Portrait({ className = '' }: { className?: string }) {
   const { c } = useSite()
   return (
-    <div className={`relative rounded-full bg-ipe text-ink grid place-items-center select-none ${className}`}>
-      {/* PREENCHER: foto do Douglas (ex.: public/douglas.webp, quadrada, ~600x600) no lugar das iniciais:
-          <img src="/douglas.webp" alt={c.hero.photoAlt} className="absolute inset-0 w-full h-full rounded-full object-cover" /> */}
-      <span role="img" aria-label={c.hero.photoAlt} className="font-display font-bold tracking-[-0.06em] leading-none text-[0.42em]">DF</span>
+    <div className={`relative rounded-full bg-ipe p-[3%] select-none ${className}`}>
+      <img src="/douglas.webp" alt={c.hero.photoAlt} width={600} height={600} className="w-full h-full rounded-full object-cover" />
     </div>
   )
 }
