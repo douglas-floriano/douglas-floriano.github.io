@@ -32,43 +32,43 @@ export default function Hero() {
       {/* Círculo grande atrás do retrato no desktop: o "sol" do topo. Só decoração. */}
       <div aria-hidden className="hidden lg:block absolute -right-[10vw] top-[44%] -translate-y-1/2 w-[52vw] max-w-[820px] aspect-square rounded-full border border-paper/[0.07]" />
 
-      <div className="page relative pt-24 pb-14 sm:pt-32 sm:pb-20 lg:min-h-[min(100svh,900px)] lg:flex lg:items-center">
+      <div className="page relative pt-[84px] pb-12 sm:pt-32 sm:pb-20 lg:min-h-[min(100svh,900px)] lg:flex lg:items-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center w-full">
           <div className="lg:col-span-8 min-w-0">
-            {/* Celular: retrato pequeno ao lado da saudação, em vez de um bloco sozinho em cima */}
-            <div className="flex items-center gap-4">
-              <Portrait className="lg:hidden w-[72px] h-[72px] p-[3px] shrink-0" />
-              <p className="font-display font-medium tracking-[-0.02em] text-[clamp(1.35rem,3.2vw,2.4rem)] text-paper/75 leading-tight">{h.hello}</p>
+            {/* Celular: retrato pequeno ao lado da saudação, e tudo mais compacto pra os dois cartões caberem na primeira tela */}
+            <div className="flex items-center gap-3.5 sm:gap-4">
+              <Portrait className="lg:hidden w-[60px] h-[60px] sm:w-[72px] sm:h-[72px] p-[3px] shrink-0" />
+              <p className="font-display font-medium tracking-[-0.02em] text-[clamp(1.25rem,3.2vw,2.4rem)] text-paper/75 leading-tight">{h.hello}</p>
             </div>
 
             {/* O nome aparece já no HTML, sem animação: é o maior texto da tela e conta para o LCP. */}
-            <h1 className="h-mega text-[clamp(4rem,17vw,10.5rem)] mt-2 lg:mt-3">{h.name}</h1>
+            <h1 className="h-mega text-[clamp(3.6rem,16vw,10.5rem)] mt-1.5 lg:mt-3">{h.name}</h1>
 
-            <p className="rise mt-6 text-[clamp(1.05rem,1.5vw,1.2rem)] leading-[1.7] text-paper/80 max-w-[60ch]" style={step(1)}>{h.intro}</p>
+            <p className="rise mt-4 sm:mt-6 text-[15.5px] leading-[1.6] sm:text-[clamp(1.05rem,1.5vw,1.2rem)] sm:leading-[1.7] text-paper/80 max-w-[60ch]" style={step(1)}>{h.intro}</p>
 
-            <div className="rise mt-8 grid gap-3 sm:grid-cols-[1.15fr_1fr] max-w-[760px]" style={step(2)}>
-              <div className="rounded-2xl bg-paper/[0.07] ring-1 ring-ipe/55 p-5">
-                <p className="flex items-center gap-2 font-display text-[12.5px] font-semibold uppercase tracking-[0.12em] text-ipe">
-                  <span aria-hidden className="w-2 h-2 rounded-full bg-ipe pulse-soft" />{main.tag}
+            <div className="rise mt-5 sm:mt-8 grid grid-cols-2 gap-2.5 sm:gap-3 sm:grid-cols-[1.15fr_1fr] max-w-[760px]" style={step(2)}>
+              <div className="rounded-2xl bg-paper/[0.07] ring-1 ring-ipe/55 p-3.5 sm:p-5">
+                <p className="flex items-center gap-1.5 sm:gap-2 font-display text-[10.5px] sm:text-[12.5px] font-semibold uppercase tracking-[0.07em] sm:tracking-[0.12em] whitespace-nowrap text-ipe">
+                  <span aria-hidden className="hidden sm:inline-block w-2 h-2 rounded-full bg-ipe pulse-soft" />{main.tag}
                 </p>
-                <p className="mt-3 flex items-center gap-2.5 font-display font-semibold text-[1.45rem] leading-tight tracking-tight">
-                  <BriefcaseBusiness size={20} aria-hidden className="text-paper/70" /> {main.org}
+                <p className="mt-2 sm:mt-3 flex items-center gap-2 sm:gap-2.5 font-display font-semibold text-[1.12rem] sm:text-[1.45rem] leading-tight tracking-tight">
+                  <BriefcaseBusiness size={18} aria-hidden className="text-paper/70" /> {main.org}
                 </p>
-                <p className="mt-1 font-display text-[15.5px] text-paper/90">{main.role}</p>
-                <p className="mt-2 text-[14.5px] leading-snug text-paper/65">{main.note}</p>
+                <p className="mt-1 font-display text-[13.5px] sm:text-[15.5px] leading-snug text-paper/90">{main.role}</p>
+                <p className="hidden sm:block mt-2 text-[14.5px] leading-snug text-paper/65">{main.note}</p>
               </div>
 
-              <div className="rounded-2xl ring-1 ring-paper/15 p-5">
-                <p className="font-display text-[12.5px] font-semibold uppercase tracking-[0.12em] text-paper/55">{side.tag}</p>
-                <p className="mt-3 flex items-center gap-2.5 font-display font-semibold text-[1.2rem] leading-tight tracking-tight">
-                  <Mark size={22} /> {side.org}
+              <div className="rounded-2xl ring-1 ring-paper/15 p-3.5 sm:p-5">
+                <p className="font-display text-[10.5px] sm:text-[12.5px] font-semibold uppercase tracking-[0.07em] sm:tracking-[0.12em] whitespace-nowrap text-paper/55">{side.tag}</p>
+                <p className="mt-2 sm:mt-3 flex items-center gap-2 sm:gap-2.5 font-display font-semibold text-[1.02rem] sm:text-[1.2rem] leading-tight tracking-tight">
+                  <Mark size={20} /> {side.org}
                 </p>
-                <p className="mt-1 font-display text-[15px] text-paper/80">{side.role}</p>
-                <p className="mt-2 text-[14.5px] leading-snug text-paper/60">{side.note}</p>
+                <p className="mt-1 font-display text-[13.5px] sm:text-[15px] leading-snug text-paper/80">{side.role}</p>
+                <p className="hidden sm:block mt-2 text-[14.5px] leading-snug text-paper/60">{side.note}</p>
               </div>
             </div>
 
-            <a href="#agora" onClick={toNow} className="rise mt-4 inline-flex items-center gap-1.5 font-display text-[15px] text-ipe underline decoration-ipe/40 underline-offset-4 hover:decoration-ipe" style={step(3)}>
+            <a href="#agora" onClick={toNow} className="rise mt-3.5 sm:mt-4 inline-flex items-center gap-1.5 font-display text-[15px] text-ipe underline decoration-ipe/40 underline-offset-4 hover:decoration-ipe" style={step(3)}>
               {h.nowLink} <ArrowDown size={15} aria-hidden />
             </a>
 
