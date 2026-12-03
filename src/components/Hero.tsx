@@ -8,11 +8,12 @@ import Mark from './Mark'
 
 const step = (i: number) => ({ '--i': i }) as CSSProperties
 
-// Retrato redondo com aro amarelo-ipê (foto do LinkedIn, public/douglas.webp 600x600).
+// Retrato redondo com aro amarelo-ipê (foto do LinkedIn, public/douglas.webp 600x600, descida ~11% com o topo
+// escurecido pra cabeça não encostar no aro). Aro em px: padding em % seria relativo à largura do pai.
 function Portrait({ className = '' }: { className?: string }) {
   const { c } = useSite()
   return (
-    <div className={`relative rounded-full bg-ipe p-[3%] select-none ${className}`}>
+    <div className={`relative rounded-full bg-ipe select-none ${className}`}>
       <img src="/douglas.webp" alt={c.hero.photoAlt} width={600} height={600} className="w-full h-full rounded-full object-cover" />
     </div>
   )
@@ -36,7 +37,7 @@ export default function Hero() {
           <div className="lg:col-span-8 min-w-0">
             {/* Celular: retrato pequeno ao lado da saudação, em vez de um bloco sozinho em cima */}
             <div className="flex items-center gap-4">
-              <Portrait className="lg:hidden w-[68px] h-[68px] shrink-0" />
+              <Portrait className="lg:hidden w-[72px] h-[72px] p-[3px] shrink-0" />
               <p className="font-display font-medium tracking-[-0.02em] text-[clamp(1.35rem,3.2vw,2.4rem)] text-paper/75 leading-tight">{h.hello}</p>
             </div>
 
@@ -80,7 +81,7 @@ export default function Hero() {
           </div>
 
           <div className="hidden lg:flex lg:col-span-4 justify-end">
-            <Portrait className="w-full max-w-[320px] aspect-square" />
+            <Portrait className="w-full max-w-[320px] aspect-square p-[10px]" />
           </div>
         </div>
       </div>
