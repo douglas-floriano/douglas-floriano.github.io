@@ -31,6 +31,8 @@ export type Content = {
     intro: string
     now: string
     nowLink: string
+    /** Os dois papéis no topo, na ordem de prioridade: IB System (trabalho principal) e DFC (horas vagas). */
+    roles: { tag: string; org: string; role: string; note: string }[]
     photoAlt: string
     buttons: { cv: string; linkedin: string; email: string; github: string }
   }

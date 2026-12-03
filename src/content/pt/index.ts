@@ -6,11 +6,11 @@ const pt: Content = {
   locale: 'pt',
   meta: {
     homeTitle: 'Douglas Floriano, desenvolvedor full stack',
-    homeDescription: 'Sou o Douglas Floriano Costa, desenvolvedor full stack de Itirapuã (SP) e fundador da DFC Tech Solutions. Minha trajetória, como trabalho, os projetos que construí e como falar comigo.',
+    homeDescription: 'Sou o Douglas Floriano Costa, desenvolvedor sênior full stack na IB System, de Itirapuã (SP), e nas horas vagas toco a DFC Tech Solutions. Minha trajetória, como trabalho, os projetos que construí e como falar comigo.',
     caseTitle: (name) => `${name}: estudo de caso · Douglas Floriano`,
     caseDescription: (_name, tagline) => `${tagline} Estudo de caso: contexto, meu papel, requisitos, decisões de arquitetura, IA e resultados.`,
     ogImageAlt: 'Douglas Floriano, desenvolvedor full stack',
-    jobTitle: 'Desenvolvedor full stack e fundador da DFC Tech Solutions',
+    jobTitle: 'Desenvolvedor sênior full stack na IB System e fundador da DFC Tech Solutions',
     notFoundTitle: 'Página não encontrada',
     notFoundText: 'Esse endereço não existe ou mudou de lugar.',
     notFoundBack: 'Voltar ao início',
@@ -37,8 +37,12 @@ const pt: Content = {
     name: 'Douglas.',
     // PREENCHER: frase pessoal do Douglas (o que o move, em uma linha). Texto abaixo é provisório e neutro.
     intro: `Sou desenvolvedor full stack e moro em Itirapuã, no interior de São Paulo. Há ${yearsOfExperience()} anos, desde 2020, construo sistemas que pessoas usam todos os dias: do ERP de uma loteadora ao app do futebol de terça dos amigos.`,
-    now: 'Agora estou tocando a DFC Tech Solutions, a minha empresa de software, e levando IA para dentro dos produtos da IB System.',
+    now: 'Meu trabalho principal é na IB System, onde hoje levo IA para dentro dos produtos. Nas horas vagas, cuido da DFC Tech Solutions, a minha empresa de software.',
     nowLink: 'O que ando fazendo',
+    roles: [
+      { tag: 'Trabalho principal', org: 'IB System', role: 'Desenvolvedor sênior full stack', note: 'Desde 2020. Hoje levando IA para dentro dos produtos.' },
+      { tag: 'Nas horas vagas', org: 'DFC Tech Solutions', role: 'Minha empresa de software', note: 'Sistemas sob medida e produtos próprios.' },
+    ],
     photoAlt: 'Douglas Floriano Costa',
     buttons: { cv: 'Currículo (PDF)', linkedin: 'LinkedIn', email: 'E-mail', github: 'GitHub' },
   },
@@ -63,15 +67,15 @@ const pt: Content = {
     ],
   },
   now: {
-    title: 'Hoje: fundador da DFC Tech Solutions.',
+    title: 'Hoje: IB System no dia a dia, DFC nas horas vagas.',
     dfc: {
-      body: 'A DFC Tech Solutions é a minha empresa de software. Por ela eu faço sistemas sob medida e cuido dos produtos próprios, como o Domi Agenda, a agenda online que salões já usam, e o MandaPedir, sistema para bar e restaurante. Produtos, serviços e orçamento ficam no site da empresa.',
+      body: 'Nas horas vagas, cuido da DFC Tech Solutions, a minha empresa de software. Por ela eu faço sistemas sob medida e cuido dos produtos próprios, como o Domi Agenda, a agenda online que salões já usam, e o MandaPedir, sistema para bar e restaurante. Produtos, serviços e orçamento ficam no site da empresa.',
       link: 'Conhecer a DFC Tech Solutions',
     },
     others: [
       {
         title: 'Na IB System',
-        body: 'Sigo como desenvolvedor sênior full stack nos produtos da empresa, como o Lotemobile e o IB Ticket. O foco agora é colocar agentes de IA dentro desses sistemas, com uma pessoa aprovando o que importa.',
+        body: 'É o meu trabalho principal. Sigo como desenvolvedor sênior full stack nos produtos da empresa, como o Lotemobile e o IB Ticket. O foco agora é colocar agentes de IA dentro desses sistemas, com uma pessoa aprovando o que importa.',
       },
       {
         title: 'Por conta própria',
@@ -146,13 +150,13 @@ const pt: Content = {
     ],
   },
   journey: {
-    title: 'De estagiário a fundador.',
+    title: 'De estagiário a sênior.',
     entries: [
       {
-        when: 'Hoje',
+        when: 'Hoje, nas horas vagas',
         title: 'Fundador da DFC Tech Solutions',
         org: 'DFC Tech Solutions',
-        body: 'Minha empresa de software: sistemas sob medida e produtos próprios, como o Domi Agenda e o MandaPedir.',
+        body: 'Em paralelo ao trabalho na IB System, a minha empresa de software: sistemas sob medida e produtos próprios, como o Domi Agenda e o MandaPedir.',
         link: 'dfctech.com.br',
       },
       {

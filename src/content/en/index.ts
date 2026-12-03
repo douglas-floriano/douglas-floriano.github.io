@@ -6,11 +6,11 @@ const en: Content = {
   locale: 'en',
   meta: {
     homeTitle: 'Douglas Floriano, full-stack developer',
-    homeDescription: 'I\'m Douglas Floriano Costa, a full-stack developer from Itirapuã, Brazil, and founder of DFC Tech Solutions. My journey, how I work, the projects I have built, and how to reach me.',
+    homeDescription: 'I\'m Douglas Floriano Costa, a senior full-stack developer at IB System from Itirapuã, Brazil, and in my spare time I run DFC Tech Solutions. My journey, how I work, the projects I have built, and how to reach me.',
     caseTitle: (name) => `${name}: case study · Douglas Floriano`,
     caseDescription: (_name, tagline) => `${tagline} Case study: context, my role, requirements, architecture decisions, AI, and results.`,
     ogImageAlt: 'Douglas Floriano, full-stack developer',
-    jobTitle: 'Full-stack developer and founder of DFC Tech Solutions',
+    jobTitle: 'Senior full-stack developer at IB System and founder of DFC Tech Solutions',
     notFoundTitle: 'Page not found',
     notFoundText: 'This address does not exist or has moved.',
     notFoundBack: 'Back to home',
@@ -37,8 +37,12 @@ const en: Content = {
     name: 'Douglas.',
     // PREENCHER: Douglas's personal line (what drives him, in one sentence). Keep in sync with the Portuguese version.
     intro: `I'm a full-stack developer living in Itirapuã, in the countryside of São Paulo, Brazil. For ${yearsOfExperience()} years, since 2020, I have been building systems people use every day: from a land developer's ERP to the app for my friends' Tuesday football.`,
-    now: 'Right now I\'m running DFC Tech Solutions, my software company, and bringing AI into IB System\'s products.',
+    now: 'My main job is at IB System, where I\'m now bringing AI into the products. In my spare time, I run DFC Tech Solutions, my software company.',
     nowLink: 'What I\'m up to',
+    roles: [
+      { tag: 'Main job', org: 'IB System', role: 'Senior full-stack developer', note: 'Since 2020. Now bringing AI into the products.' },
+      { tag: 'In my spare time', org: 'DFC Tech Solutions', role: 'My software company', note: 'Custom systems and our own products.' },
+    ],
     photoAlt: 'Douglas Floriano Costa',
     buttons: { cv: 'Résumé (PDF, Portuguese)', linkedin: 'LinkedIn', email: 'Email', github: 'GitHub' },
   },
@@ -63,15 +67,15 @@ const en: Content = {
     ],
   },
   now: {
-    title: 'Today: founder of DFC Tech Solutions.',
+    title: 'Today: IB System day to day, DFC in my spare time.',
     dfc: {
-      body: 'DFC Tech Solutions is my software company. Through it I build custom systems and take care of our own products, like Domi Agenda, the online booking that beauty salons already use, and MandaPedir, a system for bars and restaurants. Products, services, and quotes live on the company\'s website.',
+      body: 'In my spare time, I run DFC Tech Solutions, my software company. Through it I build custom systems and take care of our own products, like Domi Agenda, the online booking that beauty salons already use, and MandaPedir, a system for bars and restaurants. Products, services, and quotes live on the company\'s website.',
       link: 'Visit DFC Tech Solutions',
     },
     others: [
       {
         title: 'At IB System',
-        body: 'I\'m still a senior full-stack developer on the company\'s products, like Lotemobile and IB Ticket. The focus now is putting AI agents inside these systems, with a person approving what matters.',
+        body: 'This is my main job. I\'m still a senior full-stack developer on the company\'s products, like Lotemobile and IB Ticket. The focus now is putting AI agents inside these systems, with a person approving what matters.',
       },
       {
         title: 'On my own',
@@ -146,13 +150,13 @@ const en: Content = {
     ],
   },
   journey: {
-    title: 'From intern to founder.',
+    title: 'From intern to senior.',
     entries: [
       {
-        when: 'Today',
+        when: 'Today, in my spare time',
         title: 'Founder of DFC Tech Solutions',
         org: 'DFC Tech Solutions',
-        body: 'My software company: custom systems and our own products, like Domi Agenda and MandaPedir.',
+        body: 'Alongside my job at IB System, my software company: custom systems and our own products, like Domi Agenda and MandaPedir.',
         link: 'dfctech.com.br',
       },
       {

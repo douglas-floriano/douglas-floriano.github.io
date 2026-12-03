@@ -5,7 +5,8 @@ import Mark from './Mark'
 import LangSwitch from './LangSwitch'
 import { useSite } from '../i18n'
 
-// Sobre o topo anil a barra é transparente e o texto claro; depois do topo ela vira vidro claro.
+// Sobre o topo anil a barra é anil quase opaco com desfoque (o texto do topo não aparece por trás dela ao rolar);
+// depois do topo ela vira vidro claro.
 export default function Nav() {
   const { c } = useSite()
   const [active, setActive] = useState('')
@@ -40,7 +41,7 @@ export default function Nav() {
 
   return (
     <header className={`fixed top-0 inset-x-0 z-50 ${light ? '' : 'on-ink'}`}>
-      <div className={`transition-colors duration-300 ${light ? 'glass border-b border-line/70 text-text' : 'text-paper'}`}>
+      <div className={`transition-colors duration-300 ${light ? 'glass border-b border-line/70 text-text' : 'bg-ink/90 backdrop-blur-md border-b border-paper/10 text-paper'}`}>
         <div className="page flex items-center justify-between h-16">
           <a href="#inicio" onClick={go('inicio')} className="flex items-center gap-3 group min-h-11" aria-label={c.nav.home}>
             <Mark size={32} />
